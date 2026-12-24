@@ -1,0 +1,3434 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tress &amp; Tone — Cut. Color. Carry on.</title>
+    <meta
+      name="description"
+      content="Cut. Color. Carry on. Editorial unisex hair and beauty studio in SoHo offering precision cuts, dimensional color, curl sculpting, and botanical rituals."
+    />
+    <meta property="og:title" content="Tress &amp; Tone — Cut. Color. Carry on." />
+    <meta
+      property="og:description"
+      content="Editorial unisex hair and beauty studio offering precision cuts, dimensional color, curl sculpting, and botanical rituals."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      /* ==========================================================================
+         TRESS & TONE — DESIGN TOKENS & SYSTEM VARIABLES
+         Dominant pair: Bone (#F5EFE6) & Terracotta (#C2553A)
+         Accents: Sage Ink (#5E7A6B) & Marigold (#E9A23B, decorative only)
+         ========================================================================== */
+      :root {
+        /* Color Palette */
+        --color-bone: #F5EFE6;
+        --color-blush-clay: #EBD5C7;
+        --color-terracotta: #C2553A;
+        --color-terracotta-hover: #A8432B;
+        --color-sage-ink: #5E7A6B;
+        --color-sage-ink-hover: #4C6558;
+        --color-marigold: #E9A23B;
+        --color-espresso-plum: #3B2A2E;
+        --color-espresso-muted: #5C474C;
+        --color-midnight-cocoa: #241B1E;
+        --color-midnight-surface: #2F2327;
+        --color-on-accent: #FFFFFF;
+        --color-on-dark: #F5EFE6;
+        --color-on-dark-muted: #D5C7BE;
+
+        /* Hairline Borders */
+        --border-subtle: rgba(59, 42, 46, 0.14);
+        --border-strong: rgba(59, 42, 46, 0.28);
+        --border-dark-subtle: rgba(245, 239, 230, 0.16);
+
+        /* Typography Tokens */
+        --font-primary: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        --font-size-xs: 0.75rem;       /* 12px */
+        --font-size-sm: 0.8125rem;     /* 13px */
+        --font-size-base: 0.9375rem;   /* 15px */
+        --font-size-md: 1rem;          /* 16px */
+        --font-size-lg: 1.1875rem;     /* 19px */
+        --font-size-xl: 1.5rem;        /* 24px */
+        --font-size-2xl: 2rem;         /* 32px */
+        --font-size-3xl: 2.5rem;       /* 40px */
+
+        --font-weight-regular: 400;
+        --font-weight-medium: 500;
+        --font-weight-semibold: 600;
+        --font-weight-bold: 700;
+
+        --line-height-tight: 1.15;
+        --line-height-heading: 1.25;
+        --line-height-body: 1.65;
+        --line-height-compact: 1.4;
+
+        /* Layout & Motion */
+        --container-max: 1220px;
+        --radius-sm: 4px;
+        --radius-md: 8px;
+        --radius-lg: 14px;
+        --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+        --transition-fast: 180ms var(--ease-out-expo);
+        --transition-med: 380ms var(--ease-out-expo);
+      }
+
+      /* ==========================================================================
+         BASE RESET & GLOBAL TYPOGRAPHY
+         ========================================================================== */
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+        -webkit-text-size-adjust: 100%;
+      }
+
+      body {
+        margin: 0;
+        font-family: var(--font-primary);
+        font-size: clamp(0.875rem, 0.95vw, 0.9375rem);
+        font-weight: var(--font-weight-regular);
+        line-height: var(--line-height-body);
+        color: var(--color-espresso-plum);
+        background-color: var(--color-bone);
+        overflow-x: clip;
+        -webkit-font-smoothing: antialiased;
+        text-rendering: optimizeLegibility;
+      }
+
+      /* Subtle paper-film grain texture overlay */
+      body::after {
+        content: "";
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        z-index: 9999;
+        opacity: 0.032;
+        background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+        background-repeat: repeat;
+        background-size: 180px 180px;
+      }
+
+      img {
+        display: block;
+        max-width: 100%;
+        height: auto;
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      button,
+      input,
+      select,
+      textarea {
+        font-family: inherit;
+        color: inherit;
+      }
+
+      /* Accessible Focus States */
+      :focus-visible {
+        outline: 2px solid var(--color-terracotta);
+        outline-offset: 3px;
+      }
+
+      .band-dark :focus-visible,
+      .site-footer :focus-visible {
+        outline-color: var(--color-marigold);
+      }
+
+      /* Skip Link */
+      .skip-link {
+        position: absolute;
+        left: -9999px;
+        top: 12px;
+        z-index: 1000;
+        padding: 10px 18px;
+        background: var(--color-midnight-cocoa);
+        color: var(--color-on-dark);
+        font-size: 0.875rem;
+        font-weight: var(--font-weight-semibold);
+        border-radius: var(--radius-sm);
+      }
+
+      .skip-link:focus {
+        left: 16px;
+      }
+
+      /* Type Hierarchy */
+      h1, h2, h3, h4, h5 {
+        margin: 0;
+        font-family: var(--font-primary);
+        color: var(--color-espresso-plum);
+        text-wrap: balance;
+      }
+
+      h1 {
+        font-size: clamp(2rem, 3vw, 2.5rem);
+        font-weight: var(--font-weight-bold);
+        line-height: var(--line-height-tight);
+        letter-spacing: -0.03em;
+      }
+
+      h2 {
+        font-size: clamp(1.625rem, 2.2vw, 2rem);
+        font-weight: var(--font-weight-bold);
+        line-height: 1.2;
+        letter-spacing: -0.025em;
+      }
+
+      h3 {
+        font-size: clamp(1.25rem, 1.6vw, 1.5rem);
+        font-weight: var(--font-weight-semibold);
+        line-height: 1.3;
+        letter-spacing: -0.015em;
+      }
+
+      h4 {
+        font-size: clamp(1rem, 1.2vw, 1.1875rem);
+        font-weight: var(--font-weight-semibold);
+        line-height: 1.35;
+        letter-spacing: -0.01em;
+      }
+
+      h5 {
+        font-size: var(--font-size-md);
+        font-weight: var(--font-weight-semibold);
+        line-height: var(--line-height-compact);
+      }
+
+      p {
+        margin: 0;
+      }
+
+      .text-secondary {
+        font-size: 0.875rem;
+        line-height: 1.6;
+        color: var(--color-espresso-muted);
+      }
+
+      .text-meta {
+        font-size: var(--font-size-xs);
+        font-weight: var(--font-weight-medium);
+        line-height: 1.5;
+        color: var(--color-espresso-muted);
+      }
+
+      .tabular-nums {
+        font-variant-numeric: tabular-nums;
+      }
+
+      /* Eyebrow Labels & Badges */
+      .eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 0.75rem;
+        font-weight: var(--font-weight-semibold);
+        line-height: var(--line-height-compact);
+        letter-spacing: 0.08em;
+        color: var(--color-terracotta);
+        margin-bottom: 12px;
+      }
+
+      .eyebrow-dark {
+        color: var(--color-on-dark-muted);
+      }
+
+      .badge-new {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        padding: 2px 8px;
+        border-radius: var(--radius-sm);
+        background-color: var(--color-marigold);
+        color: var(--color-midnight-cocoa);
+        font-size: 0.6875rem;
+        font-weight: var(--font-weight-semibold);
+        line-height: var(--line-height-compact);
+        letter-spacing: 0.06em;
+        white-space: nowrap;
+        flex-shrink: 0;
+      }
+
+      .sparkle {
+        color: var(--color-marigold);
+        display: inline-block;
+        line-height: 1;
+        flex-shrink: 0;
+      }
+
+      .badge-new .sparkle {
+        color: var(--color-midnight-cocoa);
+      }
+
+      /* Shared Containers */
+      .container {
+        width: 100%;
+        max-width: var(--container-max);
+        margin-inline: auto;
+        padding-inline: clamp(1rem, 4vw, 2.5rem);
+      }
+
+      .section {
+        padding-block: clamp(4rem, 7vw, 6.5rem);
+      }
+
+      .surface-bone {
+        background-color: var(--color-bone);
+      }
+
+      .surface-clay {
+        background-color: var(--color-blush-clay);
+      }
+
+      .band-dark {
+        background-color: var(--color-midnight-cocoa);
+        color: var(--color-on-dark);
+      }
+
+      .band-dark h2,
+      .band-dark h3,
+      .band-dark h4 {
+        color: var(--color-on-dark);
+      }
+
+      /* ==========================================================================
+         BUTTONS
+         14px / 600 / line-height 1.4 / clear hover & focus
+         ========================================================================== */
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        min-height: 44px;
+        padding: 11px 22px;
+        border-radius: var(--radius-sm);
+        border: 1px solid transparent;
+        font-size: 0.875rem;
+        font-weight: var(--font-weight-semibold);
+        line-height: var(--line-height-compact);
+        letter-spacing: 0.01em;
+        white-space: nowrap;
+        flex-shrink: 0;
+        cursor: pointer;
+        transition: background-color var(--transition-fast),
+          color var(--transition-fast),
+          border-color var(--transition-fast),
+          transform var(--transition-fast);
+      }
+
+      .btn:active {
+        transform: translateY(1px);
+      }
+
+      .btn-primary {
+        background-color: var(--color-terracotta);
+        color: var(--color-on-accent);
+      }
+
+      .btn-primary:hover {
+        background-color: var(--color-terracotta-hover);
+      }
+
+      .btn-secondary {
+        background-color: var(--color-sage-ink);
+        color: var(--color-on-accent);
+      }
+
+      .btn-secondary:hover {
+        background-color: var(--color-sage-ink-hover);
+      }
+
+      .btn-outline {
+        background-color: transparent;
+        border-color: var(--color-espresso-plum);
+        color: var(--color-espresso-plum);
+      }
+
+      .btn-outline:hover {
+        background-color: var(--color-espresso-plum);
+        color: var(--color-on-dark);
+      }
+
+      .btn-ghost-sage {
+        min-height: 36px;
+        padding: 6px 14px;
+        background-color: transparent;
+        border-color: rgba(94, 122, 107, 0.45);
+        color: var(--color-espresso-plum);
+        font-size: 0.8125rem;
+      }
+
+      .btn-ghost-sage:hover {
+        background-color: var(--color-sage-ink);
+        border-color: var(--color-sage-ink);
+        color: var(--color-on-accent);
+      }
+
+      /* ==========================================================================
+         1. NAVIGATION (3-Zone Top Bar + Vanilla Mobile Drawer)
+         ========================================================================== */
+      .site-header {
+        position: sticky;
+        top: 0;
+        z-index: 200;
+        background-color: rgba(245, 239, 230, 0.94);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        border-bottom: 1px solid var(--border-subtle);
+      }
+
+      .nav-inner {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 2rem;
+        min-height: 68px;
+      }
+
+      .brand-wordmark {
+        font-size: 1.1875rem;
+        font-weight: var(--font-weight-bold);
+        letter-spacing: -0.03em;
+        color: var(--color-espresso-plum);
+        white-space: nowrap;
+        flex-shrink: 0;
+      }
+
+      .nav-links {
+        display: none;
+        align-items: center;
+        gap: 1.75rem;
+        list-style: none;
+        margin: 0;
+        padding: 0;
+      }
+
+      .nav-links a {
+        position: relative;
+        font-size: 0.875rem;
+        font-weight: var(--font-weight-medium);
+        line-height: var(--line-height-compact);
+        color: var(--color-espresso-plum);
+        white-space: nowrap;
+        flex-shrink: 0;
+        padding-block: 6px;
+        transition: color var(--transition-fast);
+      }
+
+      .nav-links a::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        height: 2px;
+        background-color: var(--color-terracotta);
+        transform: scaleX(0);
+        transform-origin: left center;
+        transition: transform var(--transition-fast);
+      }
+
+      .nav-links a:hover {
+        color: var(--color-terracotta);
+      }
+
+      .nav-links a:hover::after,
+      .nav-links a:focus-visible::after {
+        transform: scaleX(1);
+      }
+
+      .nav-actions {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        flex-shrink: 0;
+      }
+
+      .nav-cta-desktop {
+        display: none;
+      }
+
+      .menu-toggle {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 44px;
+        height: 44px;
+        padding: 0;
+        background: transparent;
+        border: 1px solid var(--border-strong);
+        border-radius: var(--radius-sm);
+        color: var(--color-espresso-plum);
+        cursor: pointer;
+        transition: background-color var(--transition-fast), border-color var(--transition-fast);
+      }
+
+      .menu-toggle:hover {
+        background-color: var(--color-blush-clay);
+      }
+
+      .menu-icon {
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+        width: 18px;
+      }
+
+      .menu-icon span {
+        display: block;
+        height: 2px;
+        width: 100%;
+        background-color: currentColor;
+        transition: transform var(--transition-fast), opacity var(--transition-fast);
+      }
+
+      .menu-toggle[aria-expanded="true"] .menu-icon span:nth-child(1) {
+        transform: translateY(7px) rotate(45deg);
+      }
+
+      .menu-toggle[aria-expanded="true"] .menu-icon span:nth-child(2) {
+        opacity: 0;
+      }
+
+      .menu-toggle[aria-expanded="true"] .menu-icon span:nth-child(3) {
+        transform: translateY(-7px) rotate(-45deg);
+      }
+
+      /* Mobile Navigation Drawer */
+      .mobile-drawer {
+        display: none;
+        background-color: var(--color-bone);
+        border-top: 1px solid var(--border-subtle);
+        border-bottom: 1px solid var(--border-strong);
+        padding: 1.25rem clamp(1rem, 4vw, 2.5rem) 1.75rem;
+      }
+
+      .mobile-drawer.is-open {
+        display: block;
+      }
+
+      .mobile-nav-list {
+        list-style: none;
+        margin: 0 0 1.25rem;
+        padding: 0;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .mobile-nav-list a {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        min-height: 46px;
+        font-size: 1rem;
+        font-weight: var(--font-weight-medium);
+        border-bottom: 1px solid var(--border-subtle);
+        color: var(--color-espresso-plum);
+      }
+
+      .mobile-nav-list a:hover {
+        color: var(--color-terracotta);
+      }
+
+      @media (min-width: 900px) {
+        .nav-links {
+          display: flex;
+        }
+        .nav-cta-desktop {
+          display: inline-flex;
+        }
+        .menu-toggle,
+        .mobile-drawer {
+          display: none !important;
+        }
+      }
+
+      /* ==========================================================================
+         2. HERO — ASYMMETRIC EDITORIAL SPLIT & OVERLAPPING COMPOSITION
+         ========================================================================== */
+      .hero {
+        padding-block: clamp(2.5rem, 5vw, 4.5rem) clamp(3.5rem, 6vw, 5.5rem);
+        background-color: var(--color-bone);
+      }
+
+      .hero-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: clamp(2rem, 4vw, 3.5rem);
+        align-items: center;
+      }
+
+      .hero-copy {
+        display: flex;
+        flex-direction: column;
+        gap: 1.5rem;
+        max-width: 560px;
+      }
+
+      .hero-display-wrap {
+        display: flex;
+        flex-direction: column;
+        gap: 0.75rem;
+      }
+
+      .hero-kicker-row {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.65rem;
+        font-size: var(--font-size-xs);
+        font-weight: var(--font-weight-semibold);
+        letter-spacing: 0.07em;
+        color: var(--color-espresso-muted);
+      }
+
+      .hero-headline {
+        font-size: clamp(2rem, 3vw, 2.5rem);
+        font-weight: var(--font-weight-bold);
+        line-height: var(--line-height-tight);
+        letter-spacing: -0.03em;
+      }
+
+      .hero-headline-accent {
+        color: var(--color-terracotta);
+      }
+
+      .hero-lead {
+        font-size: clamp(0.9375rem, 1.1vw, 1.03125rem);
+        line-height: var(--line-height-body);
+        color: var(--color-espresso-muted);
+        max-width: 50ch;
+      }
+
+      .hero-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.875rem;
+        padding-top: 0.25rem;
+      }
+
+      .hero-facts {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 1rem;
+        margin-top: 0.75rem;
+        padding-top: 1.5rem;
+        border-top: 1px solid var(--border-subtle);
+      }
+
+      .hero-fact-value {
+        font-size: var(--font-size-lg);
+        font-weight: var(--font-weight-bold);
+        line-height: 1.2;
+        color: var(--color-espresso-plum);
+      }
+
+      .hero-fact-label {
+        margin-top: 4px;
+        font-size: var(--font-size-xs);
+        color: var(--color-espresso-muted);
+        line-height: 1.4;
+      }
+
+      /* Asymmetric Hero Media with Overlapping Editorial Note */
+      .hero-media {
+        position: relative;
+        padding-bottom: 2.5rem;
+      }
+
+      .hero-image-frame {
+        position: relative;
+        overflow: hidden;
+        border-radius: var(--radius-md);
+        background: linear-gradient(145deg, var(--color-blush-clay), #D8B9A8);
+        aspect-ratio: 4 / 5;
+        width: 100%;
+        max-width: 540px;
+        margin-left: auto;
+      }
+
+      .hero-image-frame img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center 22%;
+        transition: transform 650ms var(--ease-out-expo);
+      }
+
+      .hero-image-frame:hover img {
+        transform: scale(1.03);
+      }
+
+      /* Terracotta architectural corner accent behind photo */
+      .hero-media::before {
+        content: "";
+        position: absolute;
+        top: 18px;
+        right: -14px;
+        width: 72%;
+        height: 68%;
+        border: 1px solid rgba(194, 85, 58, 0.35);
+        border-radius: var(--radius-md);
+        pointer-events: none;
+        display: none;
+      }
+
+      .hero-overlap-card {
+        position: relative;
+        margin-top: -3.25rem;
+        margin-right: 1rem;
+        max-width: 310px;
+        padding: 1.25rem 1.35rem;
+        background-color: var(--color-midnight-cocoa);
+        color: var(--color-on-dark);
+        border-radius: var(--radius-md);
+        z-index: 2;
+      }
+
+      .hero-overlap-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.75rem;
+        margin-bottom: 0.5rem;
+      }
+
+      .hero-overlap-title {
+        font-size: 0.9375rem;
+        font-weight: var(--font-weight-semibold);
+        line-height: 1.35;
+        color: var(--color-on-dark);
+      }
+
+      .hero-overlap-text {
+        font-size: 0.8125rem;
+        line-height: 1.55;
+        color: var(--color-on-dark-muted);
+      }
+
+      @media (min-width: 960px) {
+        .hero-grid {
+          grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+          gap: 3.5rem;
+        }
+        .hero-media {
+          padding-bottom: 2rem;
+          padding-left: 1.5rem;
+        }
+        .hero-media::before {
+          display: block;
+        }
+        .hero-overlap-card {
+          position: absolute;
+          left: 0;
+          bottom: 0;
+          margin: 0;
+        }
+      }
+
+      /* ==========================================================================
+         INFINITE MARQUEE BAND
+         ========================================================================== */
+      .marquee-band {
+        background-color: var(--color-midnight-cocoa);
+        color: var(--color-on-dark);
+        border-block: 1px solid rgba(245, 239, 230, 0.12);
+        overflow: hidden;
+        padding-block: 1rem;
+      }
+
+      .marquee-track {
+        display: flex;
+        width: max-content;
+        animation: marquee-scroll 34s linear infinite;
+        will-change: transform;
+      }
+
+      .marquee-band:hover .marquee-track {
+        animation-play-state: paused;
+      }
+
+      .marquee-group {
+        display: flex;
+        align-items: center;
+        gap: 2rem;
+        padding-right: 2rem;
+      }
+
+      .marquee-item {
+        display: inline-flex;
+        align-items: center;
+        gap: 2rem;
+        font-size: 0.875rem;
+        font-weight: var(--font-weight-medium);
+        letter-spacing: 0.04em;
+        white-space: nowrap;
+        color: var(--color-on-dark);
+      }
+
+      @keyframes marquee-scroll {
+        from {
+          transform: translateX(0);
+        }
+        to {
+          transform: translateX(-50%);
+        }
+      }
+
+      /* ==========================================================================
+         SECTION HEADER PATTERN
+         ========================================================================== */
+      .section-header {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 1.25rem;
+        margin-bottom: clamp(2.25rem, 4vw, 3.25rem);
+        align-items: end;
+      }
+
+      .section-header p {
+        max-width: 56ch;
+      }
+
+      @media (min-width: 860px) {
+        .section-header {
+          grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+          gap: 2.5rem;
+        }
+      }
+
+      /* ==========================================================================
+         3. SERVICES — UNISEX, WOMEN, MEN MENU WITH INTERACTIVE FILTERS
+         ========================================================================== */
+      .service-controls {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        padding-bottom: 1.5rem;
+        border-bottom: 1px solid var(--border-strong);
+        margin-bottom: 2rem;
+      }
+
+      .filter-tabs {
+        display: inline-flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        padding: 5px;
+        background-color: var(--color-blush-clay);
+        border-radius: var(--radius-md);
+      }
+
+      .filter-tab {
+        min-height: 40px;
+        padding: 8px 18px;
+        border: none;
+        border-radius: var(--radius-sm);
+        background: transparent;
+        color: var(--color-espresso-plum);
+        font-size: 0.875rem;
+        font-weight: var(--font-weight-semibold);
+        line-height: var(--line-height-compact);
+        white-space: nowrap;
+        cursor: pointer;
+        transition: background-color var(--transition-fast), color var(--transition-fast);
+      }
+
+      .filter-tab:hover {
+        background-color: rgba(245, 239, 230, 0.65);
+      }
+
+      .filter-tab[aria-selected="true"] {
+        background-color: var(--color-terracotta);
+        color: var(--color-on-accent);
+      }
+
+      .services-layout {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 2.5rem;
+        align-items: start;
+      }
+
+      .service-list {
+        display: grid;
+        grid-template-columns: 1fr;
+      }
+
+      .service-row {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 0.85rem;
+        padding-block: 1.4rem;
+        border-bottom: 1px solid var(--border-subtle);
+        transition: background-color var(--transition-fast);
+      }
+
+      .service-row[hidden] {
+        display: none;
+      }
+
+      .service-title-line {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.65rem;
+        margin-bottom: 0.35rem;
+      }
+
+      .service-meta {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.5rem;
+        margin-top: 0.4rem;
+        font-size: var(--font-size-xs);
+        color: var(--color-espresso-muted);
+      }
+
+      .service-price-col {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+      }
+
+      .service-price {
+        font-size: var(--font-size-lg);
+        font-weight: var(--font-weight-bold);
+        color: var(--color-espresso-plum);
+      }
+
+      /* Editorial Service Aside */
+      .service-aside {
+        padding: 1.75rem;
+        background-color: var(--color-blush-clay);
+        border-radius: var(--radius-md);
+        display: flex;
+        flex-direction: column;
+        gap: 1.25rem;
+      }
+
+      .service-aside-list {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 0.9rem;
+      }
+
+      .service-aside-list li {
+        padding-top: 0.9rem;
+        border-top: 1px solid var(--border-subtle);
+        font-size: 0.875rem;
+        line-height: 1.55;
+        color: var(--color-espresso-plum);
+      }
+
+      .service-aside-list strong {
+        display: block;
+        margin-bottom: 2px;
+        font-weight: var(--font-weight-semibold);
+      }
+
+      @media (min-width: 680px) {
+        .service-row {
+          grid-template-columns: minmax(0, 1fr) auto;
+          align-items: center;
+          gap: 1.75rem;
+        }
+        .service-price-col {
+          justify-content: flex-end;
+          min-width: 170px;
+        }
+      }
+
+      @media (min-width: 1024px) {
+        .services-layout {
+          grid-template-columns: minmax(0, 1.45fr) minmax(280px, 0.55fr);
+          gap: 3rem;
+        }
+        .service-aside {
+          position: sticky;
+          top: 96px;
+        }
+      }
+
+      /* ==========================================================================
+         4. FEATURED STYLISTS — STAGGERED ASYMMETRIC EDITORIAL LAYOUT
+         ========================================================================== */
+      .stylists-featured-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: clamp(2.25rem, 4vw, 3.5rem);
+        margin-bottom: clamp(2.5rem, 4vw, 3.75rem);
+      }
+
+      .stylist-feature {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 1.25rem;
+      }
+
+      .stylist-photo-wrap {
+        position: relative;
+        overflow: hidden;
+        border-radius: var(--radius-md);
+        background: linear-gradient(140deg, #DCC1B1, #CBB0A0);
+        aspect-ratio: 3 / 4;
+      }
+
+      .stylist-photo-wrap img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center top;
+        transition: transform 600ms var(--ease-out-expo);
+      }
+
+      .stylist-feature:hover .stylist-photo-wrap img {
+        transform: scale(1.035);
+      }
+
+      .stylist-card-body {
+        position: relative;
+        margin-top: -2.25rem;
+        margin-inline: 1rem;
+        padding: 1.5rem;
+        background-color: var(--color-bone);
+        border-radius: var(--radius-md);
+        border: 1px solid var(--border-subtle);
+        display: flex;
+        flex-direction: column;
+        gap: 0.75rem;
+        z-index: 2;
+      }
+
+      .stylist-role {
+        font-size: var(--font-size-xs);
+        font-weight: var(--font-weight-semibold);
+        color: var(--color-terracotta);
+        letter-spacing: 0.04em;
+      }
+
+      .stylist-footer {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.75rem;
+        padding-top: 0.75rem;
+        margin-top: 0.25rem;
+        border-top: 1px solid var(--border-subtle);
+      }
+
+      /* Secondary Senior Bench */
+      .stylists-bench {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+        padding-top: 2rem;
+        border-top: 1px solid var(--border-strong);
+      }
+
+      .bench-card {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        gap: 1rem;
+        padding: 1.5rem;
+        background-color: var(--color-bone);
+        border-radius: var(--radius-md);
+        border: 1px solid var(--border-subtle);
+      }
+
+      .bench-head {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 1rem;
+      }
+
+      @media (min-width: 820px) {
+        .stylists-featured-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          align-items: start;
+        }
+        /* Asymmetric editorial offset on the second portrait */
+        .stylist-feature--offset {
+          margin-top: 3.5rem;
+        }
+        .stylists-bench {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+
+      /* ==========================================================================
+         5. TRANSFORMATION GALLERY — BEFORE/AFTER SLIDER & ASYMMETRIC LOOKBOOK
+         ========================================================================== */
+      .gallery-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: clamp(1.75rem, 3vw, 2.5rem);
+        align-items: start;
+      }
+
+      /* Before-and-After Comparison Component */
+      .ba-module {
+        display: flex;
+        flex-direction: column;
+        gap: 1.25rem;
+      }
+
+      .ba-container {
+        --slider-pos: 52%;
+        position: relative;
+        width: 100%;
+        aspect-ratio: 4 / 3;
+        overflow: hidden;
+        border-radius: var(--radius-md);
+        background-color: var(--color-blush-clay);
+        user-select: none;
+        touch-action: pan-y;
+      }
+
+      .ba-image {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center 20%;
+        pointer-events: none;
+      }
+
+      .ba-after-layer {
+        position: absolute;
+        inset: 0;
+        clip-path: inset(0 0 0 var(--slider-pos));
+        will-change: clip-path;
+      }
+
+      .ba-tag {
+        position: absolute;
+        bottom: 14px;
+        z-index: 3;
+        padding: 5px 11px;
+        border-radius: var(--radius-sm);
+        background-color: rgba(36, 27, 30, 0.84);
+        color: var(--color-on-dark);
+        font-size: var(--font-size-xs);
+        font-weight: var(--font-weight-semibold);
+        letter-spacing: 0.05em;
+        pointer-events: none;
+      }
+
+      .ba-tag--before {
+        left: 14px;
+      }
+
+      .ba-tag--after {
+        right: 14px;
+      }
+
+      .ba-divider {
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        left: var(--slider-pos);
+        width: 2px;
+        background-color: var(--color-bone);
+        transform: translateX(-1px);
+        z-index: 4;
+        pointer-events: none;
+        box-shadow: 0 0 0 1px rgba(36, 27, 30, 0.25);
+      }
+
+      .ba-handle {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        width: 44px;
+        height: 44px;
+        border-radius: 50%;
+        background-color: var(--color-terracotta);
+        color: var(--color-on-accent);
+        border: 2px solid var(--color-bone);
+        transform: translate(-50%, -50%);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 6px 18px rgba(36, 27, 30, 0.32);
+      }
+
+      /* Accessible native range overlay for full keyboard + mouse + touch control */
+      .ba-range {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        margin: 0;
+        opacity: 0;
+        cursor: ew-resize;
+        z-index: 6;
+      }
+
+      .ba-range:focus-visible ~ .ba-divider .ba-handle {
+        box-shadow: 0 0 0 4px var(--color-marigold), 0 6px 18px rgba(36, 27, 30, 0.35);
+      }
+
+      .ba-caption {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 1rem;
+        padding: 1.25rem 1.4rem;
+        background-color: var(--color-blush-clay);
+        border-radius: var(--radius-md);
+      }
+
+      /* Editorial Lookbook Hover Card */
+      .lookbook-column {
+        display: flex;
+        flex-direction: column;
+        gap: 1.5rem;
+      }
+
+      .editorial-hover-card {
+        position: relative;
+        overflow: hidden;
+        border-radius: var(--radius-md);
+        background: linear-gradient(135deg, #D9BBAE, #B89384);
+        aspect-ratio: 3 / 4;
+      }
+
+      .editorial-hover-card img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center 15%;
+        transition: transform 600ms var(--ease-out-expo), filter 400ms var(--ease-out-expo);
+      }
+
+      .editorial-hover-scrim {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+          to top,
+          rgba(36, 27, 30, 0.88) 0%,
+          rgba(36, 27, 30, 0.25) 45%,
+          rgba(36, 27, 30, 0.04) 100%
+        );
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-end;
+        padding: 1.5rem;
+        color: var(--color-on-dark);
+      }
+
+      .editorial-hover-details {
+        transform: translateY(6px);
+        transition: transform var(--transition-med);
+      }
+
+      .editorial-hover-card:hover img {
+        transform: scale(1.05);
+      }
+
+      .editorial-hover-card:hover .editorial-hover-details {
+        transform: translateY(0);
+      }
+
+      .editorial-hover-scrim h4 {
+        color: var(--color-on-dark);
+        margin-bottom: 0.35rem;
+      }
+
+      .editorial-hover-scrim p {
+        font-size: 0.8125rem;
+        line-height: 1.55;
+        color: var(--color-on-dark-muted);
+      }
+
+      /* Formula Study Strip below the lookbook image */
+      .formula-strip {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1rem;
+      }
+
+      .formula-tile {
+        padding: 1.25rem;
+        border-radius: var(--radius-md);
+        background-color: var(--color-blush-clay);
+        border: 1px solid transparent;
+        transition: border-color var(--transition-fast), transform var(--transition-fast);
+      }
+
+      .formula-tile:hover {
+        border-color: var(--color-terracotta);
+        transform: translateY(-2px);
+      }
+
+      .swatch-row {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        margin-bottom: 0.85rem;
+      }
+
+      .swatch {
+        width: 22px;
+        height: 22px;
+        border-radius: 50%;
+        border: 1px solid rgba(59, 42, 46, 0.2);
+      }
+
+      @media (min-width: 960px) {
+        .gallery-grid {
+          grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.85fr);
+          gap: 2.5rem;
+        }
+      }
+
+      /* ==========================================================================
+         6. PRODUCTS — STUDIO APOTHECARY LINEUP
+         ========================================================================== */
+      .products-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+      }
+
+      .product-card {
+        display: flex;
+        flex-direction: column;
+        background-color: var(--color-bone);
+        border-radius: var(--radius-md);
+        border: 1px solid var(--border-subtle);
+        overflow: hidden;
+        transition: transform var(--transition-fast), border-color var(--transition-fast);
+      }
+
+      .product-card:hover {
+        transform: translateY(-3px);
+        border-color: var(--border-strong);
+      }
+
+      .product-visual {
+        position: relative;
+        aspect-ratio: 4 / 3;
+        background-color: #EFE5D8;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 1.5rem;
+        border-bottom: 1px solid var(--border-subtle);
+      }
+
+      .product-visual svg {
+        width: 100%;
+        height: 100%;
+        max-height: 185px;
+        transition: transform 420ms var(--ease-out-expo);
+      }
+
+      .product-card:hover .product-visual svg {
+        transform: translateY(-4px);
+      }
+
+      .product-badge-pos {
+        position: absolute;
+        top: 12px;
+        left: 12px;
+      }
+
+      .product-body {
+        display: flex;
+        flex-direction: column;
+        flex: 1;
+        padding: 1.35rem;
+        gap: 0.5rem;
+      }
+
+      .product-category {
+        font-size: var(--font-size-xs);
+        font-weight: var(--font-weight-medium);
+        color: var(--color-espresso-muted);
+      }
+
+      .product-desc {
+        font-size: 0.875rem;
+        line-height: 1.55;
+        color: var(--color-espresso-muted);
+        margin-bottom: 0.75rem;
+      }
+
+      .product-footer {
+        margin-top: auto;
+        padding-top: 0.9rem;
+        border-top: 1px solid var(--border-subtle);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.75rem;
+      }
+
+      .product-price {
+        font-size: var(--font-size-md);
+        font-weight: var(--font-weight-bold);
+        color: var(--color-espresso-plum);
+      }
+
+      .product-reserve-btn.is-reserved {
+        background-color: var(--color-sage-ink);
+        border-color: var(--color-sage-ink);
+        color: var(--color-on-accent);
+      }
+
+      @media (min-width: 640px) {
+        .products-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+
+      @media (min-width: 1080px) {
+        .products-grid {
+          grid-template-columns: repeat(4, minmax(0, 1fr));
+        }
+      }
+
+      /* ==========================================================================
+         7. TESTIMONIALS — MIDNIGHT COCOA FEATURE BAND
+         ========================================================================== */
+      .testimonials-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+      }
+
+      .testimonial-card {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        gap: 1.5rem;
+        padding: 1.75rem;
+        background-color: var(--color-midnight-surface);
+        border: 1px solid var(--border-dark-subtle);
+        border-radius: var(--radius-md);
+      }
+
+      .stars {
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        color: var(--color-marigold);
+        font-size: 0.9375rem;
+        letter-spacing: 0.04em;
+      }
+
+      .testimonial-quote {
+        font-size: 0.9375rem;
+        line-height: 1.7;
+        color: var(--color-on-dark);
+        letter-spacing: 0.008em;
+      }
+
+      .testimonial-author {
+        padding-top: 1rem;
+        border-top: 1px solid var(--border-dark-subtle);
+      }
+
+      .testimonial-name {
+        font-size: 0.9375rem;
+        font-weight: var(--font-weight-semibold);
+        color: var(--color-on-dark);
+      }
+
+      .testimonial-meta {
+        margin-top: 2px;
+        font-size: var(--font-size-xs);
+        color: var(--color-on-dark-muted);
+      }
+
+      @media (min-width: 860px) {
+        .testimonials-grid {
+          grid-template-columns: 1.15fr 1fr 1fr;
+        }
+      }
+
+      /* ==========================================================================
+         8. BOOKING CTA & NON-FUNCTIONAL FORM UI
+         ========================================================================== */
+      .booking-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: clamp(2rem, 4vw, 3.5rem);
+        align-items: start;
+      }
+
+      .booking-intro {
+        display: flex;
+        flex-direction: column;
+        gap: 1.25rem;
+      }
+
+      .booking-notes {
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+        padding-top: 1.25rem;
+        border-top: 1px solid var(--border-subtle);
+      }
+
+      .booking-note-item {
+        font-size: 0.875rem;
+        line-height: 1.6;
+        color: var(--color-espresso-muted);
+      }
+
+      .booking-note-item strong {
+        color: var(--color-espresso-plum);
+        font-weight: var(--font-weight-semibold);
+      }
+
+      .booking-form-card {
+        padding: clamp(1.5rem, 3vw, 2.25rem);
+        background-color: var(--color-blush-clay);
+        border-radius: var(--radius-md);
+        border: 1px solid var(--border-subtle);
+      }
+
+      .form-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 1.15rem;
+      }
+
+      .form-field {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+      }
+
+      .form-label {
+        font-size: var(--font-size-sm);
+        font-weight: var(--font-weight-semibold);
+        line-height: var(--line-height-compact);
+        color: var(--color-espresso-plum);
+      }
+
+      .form-input,
+      .form-select,
+      .form-textarea {
+        width: 100%;
+        min-height: 44px;
+        padding: 10px 14px;
+        border: 1px solid var(--border-strong);
+        border-radius: var(--radius-sm);
+        background-color: var(--color-bone);
+        font-size: 0.9375rem;
+        line-height: 1.4;
+        color: var(--color-espresso-plum);
+        transition: border-color var(--transition-fast), background-color var(--transition-fast);
+      }
+
+      .form-textarea {
+        min-height: 92px;
+        resize: vertical;
+      }
+
+      .form-input::placeholder,
+      .form-textarea::placeholder {
+        color: #776065;
+      }
+
+      .form-input:focus,
+      .form-select:focus,
+      .form-textarea:focus {
+        border-color: var(--color-terracotta);
+        background-color: #FAF6F0;
+      }
+
+      .form-helper {
+        font-size: var(--font-size-xs);
+        line-height: 1.5;
+        color: var(--color-espresso-muted);
+      }
+
+      .form-error {
+        font-size: var(--font-size-xs);
+        font-weight: var(--font-weight-medium);
+        color: #8F2514;
+        min-height: 1.2em;
+      }
+
+      .form-status {
+        margin-top: 1rem;
+        padding: 1rem 1.15rem;
+        border-radius: var(--radius-sm);
+        background-color: var(--color-midnight-cocoa);
+        color: var(--color-on-dark);
+        font-size: 0.875rem;
+        line-height: 1.55;
+      }
+
+      .form-status[hidden] {
+        display: none;
+      }
+
+      @media (min-width: 640px) {
+        .form-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+        .form-field--full {
+          grid-column: 1 / -1;
+        }
+      }
+
+      @media (min-width: 960px) {
+        .booking-grid {
+          grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr);
+        }
+      }
+
+      /* ==========================================================================
+         9. LOCATION & HOURS
+         ========================================================================== */
+      .location-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: clamp(2rem, 4vw, 3.25rem);
+        align-items: stretch;
+      }
+
+      .location-details {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        gap: 2rem;
+      }
+
+      .hours-table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 0.75rem;
+      }
+
+      .hours-table th,
+      .hours-table td {
+        padding: 0.7rem 0;
+        border-bottom: 1px solid var(--border-subtle);
+        font-size: 0.875rem;
+        text-align: left;
+      }
+
+      .hours-table th {
+        font-weight: var(--font-weight-semibold);
+        color: var(--color-espresso-plum);
+      }
+
+      .hours-table td {
+        text-align: right;
+        color: var(--color-espresso-muted);
+      }
+
+      .map-card {
+        position: relative;
+        border-radius: var(--radius-md);
+        overflow: hidden;
+        background-color: var(--color-bone);
+        border: 1px solid var(--border-subtle);
+        min-height: 320px;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .map-graphic {
+        flex: 1;
+        width: 100%;
+        height: 100%;
+        min-height: 260px;
+      }
+
+      .map-footer-bar {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.75rem;
+        padding: 1rem 1.25rem;
+        background-color: var(--color-midnight-cocoa);
+        color: var(--color-on-dark);
+        font-size: var(--font-size-sm);
+      }
+
+      @media (min-width: 880px) {
+        .location-grid {
+          grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+        }
+      }
+
+      /* ==========================================================================
+         10. FOOTER — MIDNIGHT COCOA
+         ========================================================================== */
+      .site-footer {
+        background-color: var(--color-midnight-cocoa);
+        color: var(--color-on-dark);
+        padding-block: clamp(3.25rem, 5vw, 4.5rem) 2rem;
+        font-size: var(--font-size-sm);
+        line-height: 1.6;
+      }
+
+      .footer-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 2.25rem;
+        padding-bottom: 2.5rem;
+        border-bottom: 1px solid var(--border-dark-subtle);
+      }
+
+      .footer-brand {
+        font-size: 1.25rem;
+        font-weight: var(--font-weight-bold);
+        letter-spacing: -0.025em;
+        color: var(--color-on-dark);
+        margin-bottom: 0.5rem;
+      }
+
+      .footer-heading {
+        font-size: var(--font-size-xs);
+        font-weight: var(--font-weight-semibold);
+        letter-spacing: 0.08em;
+        color: var(--color-on-dark-muted);
+        margin-bottom: 0.85rem;
+      }
+
+      .footer-list {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 0.55rem;
+      }
+
+      .footer-list a {
+        color: var(--color-on-dark);
+        transition: color var(--transition-fast);
+      }
+
+      .footer-list a:hover {
+        color: var(--color-marigold);
+      }
+
+      .footer-bottom {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.75rem;
+        padding-top: 1.5rem;
+        color: var(--color-on-dark-muted);
+        font-size: var(--font-size-xs);
+      }
+
+      @media (min-width: 768px) {
+        .footer-grid {
+          grid-template-columns: 1.4fr 1fr 1fr 1fr;
+        }
+      }
+
+      /* ==========================================================================
+         SCROLL REVEAL ANIMATIONS (Compositor-Only + Reduced Motion Safe)
+         ========================================================================== */
+      .reveal {
+        opacity: 1;
+        transform: none;
+      }
+
+      .js-reveal-ready .reveal {
+        opacity: 0;
+        transform: translateY(18px);
+        transition: opacity 520ms var(--ease-out-expo), transform 520ms var(--ease-out-expo);
+      }
+
+      .js-reveal-ready .reveal.is-visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+        .marquee-track {
+          animation: none;
+          flex-wrap: wrap;
+          width: 100%;
+          justify-content: center;
+        }
+        .marquee-group[aria-hidden="true"] {
+          display: none;
+        }
+        .js-reveal-ready .reveal {
+          opacity: 1;
+          transform: none;
+          transition: none;
+        }
+        *,
+        *::before,
+        *::after {
+          transition-duration: 0.01ms !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+
+    <!-- ======================================================================
+         1. NAVIGATION (3-Zone Bar + Framework-Free Mobile Drawer)
+         ====================================================================== -->
+    <header class="site-header">
+      <div class="container nav-inner">
+        <a href="#top" class="brand-wordmark">Tress &amp; Tone</a>
+
+        <nav aria-label="Primary navigation">
+          <ul class="nav-links">
+            <li><a href="#services">Services</a></li>
+            <li><a href="#stylists">Stylists</a></li>
+            <li><a href="#gallery">Gallery</a></li>
+            <li><a href="#products">Products</a></li>
+            <li><a href="#location">Location</a></li>
+          </ul>
+        </nav>
+
+        <div class="nav-actions">
+          <a href="#booking" class="btn btn-primary nav-cta-desktop">Book a Chair</a>
+          <button
+            type="button"
+            class="menu-toggle"
+            id="menuToggle"
+            aria-expanded="false"
+            aria-controls="mobileDrawer"
+            aria-label="Open navigation menu"
+          >
+            <span class="menu-icon" aria-hidden="true">
+              <span></span>
+              <span></span>
+              <span></span>
+            </span>
+          </button>
+        </div>
+      </div>
+
+      <div id="mobileDrawer" class="mobile-drawer" hidden>
+        <nav aria-label="Mobile navigation">
+          <ul class="mobile-nav-list">
+            <li><a href="#services" class="mobile-nav-link">Services</a></li>
+            <li><a href="#stylists" class="mobile-nav-link">Stylists</a></li>
+            <li><a href="#gallery" class="mobile-nav-link">Gallery</a></li>
+            <li><a href="#products" class="mobile-nav-link">Products</a></li>
+            <li><a href="#testimonials" class="mobile-nav-link">Reviews</a></li>
+            <li><a href="#location" class="mobile-nav-link">Location &amp; Hours</a></li>
+          </ul>
+          <a href="#booking" class="btn btn-primary mobile-nav-link" style="width: 100%">
+            Book a Chair
+          </a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main-content">
+      <!-- ====================================================================
+           2. HERO — EDITORIAL ASYMMETRIC SPLIT
+           ==================================================================== -->
+      <section id="top" class="hero">
+        <div class="container hero-grid">
+          <div class="hero-copy">
+            <div class="hero-display-wrap">
+              <div class="hero-kicker-row">
+                <span>SoHo Hair &amp; Color Atelier</span>
+                <span aria-hidden="true">·</span>
+                <span>All Textures, Every Gender</span>
+              </div>
+              <h1 class="hero-headline">
+                Cut. Color. <span class="hero-headline-accent">Carry on.</span>
+              </h1>
+            </div>
+
+            <p class="hero-lead">
+              Architectural dry cuts, sunlit dimensional glosses, and sharp razor tapers built to
+              grow out gracefully. Zero rigid gender menus—just considered craft tailored to how
+              your hair actually lives.
+            </p>
+
+            <div class="hero-actions">
+              <a href="#booking" class="btn btn-primary">Reserve Your Chair</a>
+              <a href="#services" class="btn btn-secondary">View Service Menu</a>
+            </div>
+
+            <div class="hero-facts" aria-label="Studio highlights">
+              <div>
+                <div class="hero-fact-value tabular-nums">12+ yrs</div>
+                <div class="hero-fact-label">Editorial &amp; salon craft</div>
+              </div>
+              <div>
+                <div class="hero-fact-value tabular-nums">4.9 / 5</div>
+                <div class="hero-fact-label">Across 640+ guest visits</div>
+              </div>
+              <div>
+                <div class="hero-fact-value tabular-nums">100%</div>
+                <div class="hero-fact-label">Ammonia-free gloss bar</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="hero-media">
+            <div class="hero-image-frame">
+              <img
+                src="/src/assets/images/hero_editorial_portrait_1797412728700.jpg"
+                alt="Editorial portrait of a client with a sculpted copper-auburn layered bob catching afternoon sunlight inside Tress & Tone studio"
+                width="900"
+                height="1200"
+                referrerpolicy="no-referrer"
+              />
+            </div>
+
+            <aside class="hero-overlap-card" aria-label="Featured seasonal ritual">
+              <div class="hero-overlap-header">
+                <span class="badge-new">
+                  <span class="sparkle" aria-hidden="true">✦</span>
+                  New Season
+                </span>
+                <span class="tabular-nums" style="font-size: 0.75rem; color: var(--color-on-dark-muted);">
+                  60 min · $95
+                </span>
+              </div>
+              <p class="hero-overlap-title">Copper &amp; Clay Silk Gloss</p>
+              <p class="hero-overlap-text">
+                Translucent acidic toner and botanical lipid seal for high-reflection color that
+                fades cleanly without brass.
+              </p>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <!-- Slow Infinite Marquee for Services -->
+      <div class="marquee-band" aria-label="Signature studio services">
+        <div class="marquee-track">
+          <div class="marquee-group">
+            <span class="marquee-item">Dry Precision Cut <span class="sparkle" aria-hidden="true">✦</span></span>
+            <span class="marquee-item">Dimensional Copper Gloss <span class="sparkle" aria-hidden="true">✦</span></span>
+            <span class="marquee-item">Architectural Skin Fade <span class="sparkle" aria-hidden="true">✦</span></span>
+            <span class="marquee-item">Curl-by-Curl Sculpting <span class="sparkle" aria-hidden="true">✦</span></span>
+            <span class="marquee-item">Botanical Scalp Reset <span class="sparkle" aria-hidden="true">✦</span></span>
+            <span class="marquee-item">Lived-In Balayage <span class="sparkle" aria-hidden="true">✦</span></span>
+            <span class="marquee-item">Beard Architecture <span class="sparkle" aria-hidden="true">✦</span></span>
+          </div>
+          <div class="marquee-group" aria-hidden="true">
+            <span class="marquee-item">Dry Precision Cut <span class="sparkle">✦</span></span>
+            <span class="marquee-item">Dimensional Copper Gloss <span class="sparkle">✦</span></span>
+            <span class="marquee-item">Architectural Skin Fade <span class="sparkle">✦</span></span>
+            <span class="marquee-item">Curl-by-Curl Sculpting <span class="sparkle">✦</span></span>
+            <span class="marquee-item">Botanical Scalp Reset <span class="sparkle">✦</span></span>
+            <span class="marquee-item">Lived-In Balayage <span class="sparkle">✦</span></span>
+            <span class="marquee-item">Beard Architecture <span class="sparkle">✦</span></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- ====================================================================
+           3. SERVICES — MEN, WOMEN, AND UNISEX OPTIONS WITH PRICES
+           ==================================================================== -->
+      <section id="services" class="section surface-bone">
+        <div class="container">
+          <div class="section-header reveal">
+            <div>
+              <span class="eyebrow">01 · Studio Menu</span>
+              <h2>Transparent pricing, built around time and craft.</h2>
+            </div>
+            <p class="text-secondary">
+              Filter by category or explore our full unisex menu. Every appointment starts with a
+              dry texture mapping consultation, aromatic scalp cleanse, and tailored styling lesson.
+            </p>
+          </div>
+
+          <div class="service-controls reveal">
+            <div class="filter-tabs" role="tablist" aria-label="Filter services by category">
+              <button
+                type="button"
+                class="filter-tab"
+                role="tab"
+                aria-selected="true"
+                data-filter="all"
+              >
+                All Services
+              </button>
+              <button
+                type="button"
+                class="filter-tab"
+                role="tab"
+                aria-selected="false"
+                data-filter="unisex"
+              >
+                Unisex
+              </button>
+              <button
+                type="button"
+                class="filter-tab"
+                role="tab"
+                aria-selected="false"
+                data-filter="women"
+              >
+                Women
+              </button>
+              <button
+                type="button"
+                class="filter-tab"
+                role="tab"
+                aria-selected="false"
+                data-filter="men"
+              >
+                Men
+              </button>
+            </div>
+
+            <span class="text-meta tabular-nums" id="serviceCount" aria-live="polite">
+              Showing 9 studio services
+            </span>
+          </div>
+
+          <div class="services-layout">
+            <div class="service-list" id="serviceList">
+              <!-- Unisex -->
+              <article class="service-row reveal" data-category="unisex">
+                <div>
+                  <div class="service-title-line">
+                    <h4>Signature Dry &amp; Wet Precision Cut</h4>
+                    <span class="badge-new">
+                      <span class="sparkle" aria-hidden="true">✦</span>
+                      Most Booked
+                    </span>
+                  </div>
+                  <p class="text-secondary">
+                    Tailored shape cut dry for natural fall, followed by wash, scalp massage, and
+                    detailed wet refinement.
+                  </p>
+                  <div class="service-meta">
+                    <span>Unisex</span>
+                    <span aria-hidden="true">·</span>
+                    <span class="tabular-nums">60 min</span>
+                    <span aria-hidden="true">·</span>
+                    <span>All lengths &amp; textures</span>
+                  </div>
+                </div>
+                <div class="service-price-col">
+                  <span class="service-price tabular-nums">$95</span>
+                  <button
+                    type="button"
+                    class="btn btn-ghost-sage"
+                    data-book-service="Signature Dry & Wet Precision Cut ($95)"
+                  >
+                    Select
+                  </button>
+                </div>
+              </article>
+
+              <article class="service-row reveal" data-category="unisex">
+                <div>
+                  <div class="service-title-line">
+                    <h4>Curl-by-Curl Dry Sculpt &amp; Hydration</h4>
+                  </div>
+                  <p class="text-secondary">
+                    Individual coil and wave shaping for 2B–4C textures paired with warm steam
+                    botanical hydration and diffuser set.
+                  </p>
+                  <div class="service-meta">
+                    <span>Unisex</span>
+                    <span aria-hidden="true">·</span>
+                    <span class="tabular-nums">75 min</span>
+                    <span aria-hidden="true">·</span>
+                    <span>Wavy, curly &amp; coily</span>
+                  </div>
+                </div>
+                <div class="service-price-col">
+                  <span class="service-price tabular-nums">$115</span>
+                  <button
+                    type="button"
+                    class="btn btn-ghost-sage"
+                    data-book-service="Curl-by-Curl Dry Sculpt & Hydration ($115)"
+                  >
+                    Select
+                  </button>
+                </div>
+              </article>
+
+              <article class="service-row reveal" data-category="unisex">
+                <div>
+                  <div class="service-title-line">
+                    <h4>Copper &amp; Clay Silk Gloss</h4>
+                    <span class="badge-new">
+                      <span class="sparkle" aria-hidden="true">✦</span>
+                      New
+                    </span>
+                  </div>
+                  <p class="text-secondary">
+                    Ammonia-free translucent color glaze to enrich warmth, neutralize brass, and
+                    restore glass-like cuticle reflection.
+                  </p>
+                  <div class="service-meta">
+                    <span>Unisex</span>
+                    <span aria-hidden="true">·</span>
+                    <span class="tabular-nums">60 min</span>
+                    <span aria-hidden="true">·</span>
+                    <span>Includes blowout finish</span>
+                  </div>
+                </div>
+                <div class="service-price-col">
+                  <span class="service-price tabular-nums">$95</span>
+                  <button
+                    type="button"
+                    class="btn btn-ghost-sage"
+                    data-book-service="Copper & Clay Silk Gloss ($95)"
+                  >
+                    Select
+                  </button>
+                </div>
+              </article>
+
+              <!-- Women -->
+              <article class="service-row reveal" data-category="women">
+                <div>
+                  <div class="service-title-line">
+                    <h4>Editorial Shag, Bob &amp; Long Layer Cut</h4>
+                  </div>
+                  <p class="text-secondary">
+                    Movement-driven silhouette with razor-softened perimeter, curtain framing, and
+                    effortless air-dry balance.
+                  </p>
+                  <div class="service-meta">
+                    <span>Women</span>
+                    <span aria-hidden="true">·</span>
+                    <span class="tabular-nums">75 min</span>
+                    <span aria-hidden="true">·</span>
+                    <span>Medium to long hair</span>
+                  </div>
+                </div>
+                <div class="service-price-col">
+                  <span class="service-price tabular-nums">$110</span>
+                  <button
+                    type="button"
+                    class="btn btn-ghost-sage"
+                    data-book-service="Editorial Shag, Bob & Long Layer Cut ($110)"
+                  >
+                    Select
+                  </button>
+                </div>
+              </article>
+
+              <article class="service-row reveal" data-category="women">
+                <div>
+                  <div class="service-title-line">
+                    <h4>Lived-In Dimensional Balayage</h4>
+                  </div>
+                  <p class="text-secondary">
+                    Hand-painted open-air lightening with custom root melt, bond-rebuilding
+                    treatment, and glossy tonal finish.
+                  </p>
+                  <div class="service-meta">
+                    <span>Women</span>
+                    <span aria-hidden="true">·</span>
+                    <span class="tabular-nums">165 min</span>
+                    <span aria-hidden="true">·</span>
+                    <span>Low-maintenance grow-out</span>
+                  </div>
+                </div>
+                <div class="service-price-col">
+                  <span class="service-price tabular-nums">$245</span>
+                  <button
+                    type="button"
+                    class="btn btn-ghost-sage"
+                    data-book-service="Lived-In Dimensional Balayage ($245)"
+                  >
+                    Select
+                  </button>
+                </div>
+              </article>
+
+              <article class="service-row reveal" data-category="women">
+                <div>
+                  <div class="service-title-line">
+                    <h4>Silk Press or Editorial Blowout</h4>
+                  </div>
+                  <p class="text-secondary">
+                    Tension-controlled round-brush volume or sleek silk press with heat-shielding
+                    camellia elixir.
+                  </p>
+                  <div class="service-meta">
+                    <span>Women</span>
+                    <span aria-hidden="true">·</span>
+                    <span class="tabular-nums">50 min</span>
+                    <span aria-hidden="true">·</span>
+                    <span>Event-ready finish</span>
+                  </div>
+                </div>
+                <div class="service-price-col">
+                  <span class="service-price tabular-nums">$70</span>
+                  <button
+                    type="button"
+                    class="btn btn-ghost-sage"
+                    data-book-service="Silk Press or Editorial Blowout ($70)"
+                  >
+                    Select
+                  </button>
+                </div>
+              </article>
+
+              <!-- Men -->
+              <article class="service-row reveal" data-category="men">
+                <div>
+                  <div class="service-title-line">
+                    <h4>Architectural Crop &amp; Skin Taper</h4>
+                  </div>
+                  <p class="text-secondary">
+                    Scissor-over-comb structure paired with seamless taper or fade, straight-razor
+                    neck cleanup, and cedar hot towel.
+                  </p>
+                  <div class="service-meta">
+                    <span>Men</span>
+                    <span aria-hidden="true">·</span>
+                    <span class="tabular-nums">45 min</span>
+                    <span aria-hidden="true">·</span>
+                    <span>Short &amp; cropped shapes</span>
+                  </div>
+                </div>
+                <div class="service-price-col">
+                  <span class="service-price tabular-nums">$68</span>
+                  <button
+                    type="button"
+                    class="btn btn-ghost-sage"
+                    data-book-service="Architectural Crop & Skin Taper ($68)"
+                  >
+                    Select
+                  </button>
+                </div>
+              </article>
+
+              <article class="service-row reveal" data-category="men">
+                <div>
+                  <div class="service-title-line">
+                    <h4>Precision Cut &amp; Beard Architecture</h4>
+                  </div>
+                  <p class="text-secondary">
+                    Full scissor or fade haircut plus sculpted beard symmetry, botanical steam
+                    compress, and conditioning beard oil.
+                  </p>
+                  <div class="service-meta">
+                    <span>Men</span>
+                    <span aria-hidden="true">·</span>
+                    <span class="tabular-nums">65 min</span>
+                    <span aria-hidden="true">·</span>
+                    <span>Complete grooming session</span>
+                  </div>
+                </div>
+                <div class="service-price-col">
+                  <span class="service-price tabular-nums">$98</span>
+                  <button
+                    type="button"
+                    class="btn btn-ghost-sage"
+                    data-book-service="Precision Cut & Beard Architecture ($98)"
+                  >
+                    Select
+                  </button>
+                </div>
+              </article>
+
+              <article class="service-row reveal" data-category="men">
+                <div>
+                  <div class="service-title-line">
+                    <h4>Gray Blending &amp; Tone Softener</h4>
+                    <span class="badge-new">
+                      <span class="sparkle" aria-hidden="true">✦</span>
+                      New
+                    </span>
+                  </div>
+                  <p class="text-secondary">
+                    Express 15-minute demi-permanent veil that softens silver contrast with zero
+                    harsh regrowth lines.
+                  </p>
+                  <div class="service-meta">
+                    <span>Men</span>
+                    <span aria-hidden="true">·</span>
+                    <span class="tabular-nums">30 min</span>
+                    <span aria-hidden="true">·</span>
+                    <span>Add-on or standalone</span>
+                  </div>
+                </div>
+                <div class="service-price-col">
+                  <span class="service-price tabular-nums">$55</span>
+                  <button
+                    type="button"
+                    class="btn btn-ghost-sage"
+                    data-book-service="Gray Blending & Tone Softener ($55)"
+                  >
+                    Select
+                  </button>
+                </div>
+              </article>
+            </div>
+
+            <aside class="service-aside reveal" aria-label="Included with every visit">
+              <div>
+                <span class="eyebrow">Studio Standard</span>
+                <h3>Every chair includes more than a trim.</h3>
+              </div>
+              <p class="text-secondary">
+                No surprise upcharges for thick hair, long hair, or basic bond protection. Our
+                prices are all-inclusive and gratuity-free.
+              </p>
+              <ul class="service-aside-list">
+                <li>
+                  <strong>Gratuity-Free Pricing</strong>
+                  Every stylist earns a salaried creative share—pay the price listed, nothing extra.
+                </li>
+                <li>
+                  <strong>Complimentary Fringe &amp; Neck Tidy</strong>
+                  One clean-up visit within 3 weeks of any full haircut.
+                </li>
+                <li>
+                  <strong>Botanical Wash House</strong>
+                  Sage and oat-milk scalp exfoliation with eucalyptus hot towels on every service.
+                </li>
+              </ul>
+              <a href="#booking" class="btn btn-primary" style="width: 100%">
+                Request a Consultation
+              </a>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <!-- ====================================================================
+           4. FEATURED STYLISTS — STAGGERED EDITORIAL PORTRAITS
+           ==================================================================== -->
+      <section id="stylists" class="section surface-clay">
+        <div class="container">
+          <div class="section-header reveal">
+            <div>
+              <span class="eyebrow">02 · The Artists</span>
+              <h2>Hands trained in Tokyo, Madrid, and New York.</h2>
+            </div>
+            <p class="text-secondary">
+              A deliberately small roster of cutters, colorists, and barbers who collaborate on
+              every complex transformation so your color speaks the same language as your cut.
+            </p>
+          </div>
+
+          <div class="stylists-featured-grid">
+            <article class="stylist-feature reveal">
+              <div class="stylist-photo-wrap">
+                <img
+                  src="/src/assets/images/stylist_sora_1797412720452.jpg"
+                  alt="Sora Takahashi, Founder and Cutting Director at Tress & Tone, wearing a terracotta linen studio smock in the sunlit salon"
+                  width="900"
+                  height="1200"
+                  referrerpolicy="no-referrer"
+                />
+              </div>
+              <div class="stylist-card-body">
+                <span class="stylist-role">Founder &amp; Cutting Director</span>
+                <h3>Sora Takahashi</h3>
+                <p class="text-secondary">
+                  Known for razor-cut French bobs, weightless shags, and dry architectural shapes
+                  that need almost zero daily heat styling. Formerly editorial lead for runway
+                  campaigns across Tokyo and Paris.
+                </p>
+                <div class="stylist-footer">
+                  <span class="text-meta">Razor Cuts · Bobs · Dry Architecture</span>
+                  <button
+                    type="button"
+                    class="btn btn-ghost-sage"
+                    data-book-stylist="Sora Takahashi — Cutting Director"
+                  >
+                    Request Sora
+                  </button>
+                </div>
+              </div>
+            </article>
+
+            <article class="stylist-feature stylist-feature--offset reveal">
+              <div class="stylist-photo-wrap">
+                <img
+                  src="/src/assets/images/stylist_mateo_1797412723374.jpg"
+                  alt="Mateo Vance, Color and Barbering Director at Tress & Tone, holding matte brass shears inside the salon"
+                  width="900"
+                  height="1200"
+                  referrerpolicy="no-referrer"
+                />
+              </div>
+              <div class="stylist-card-body">
+                <span class="stylist-role">Color &amp; Barbering Director</span>
+                <h3>Mateo Vance</h3>
+                <p class="text-secondary">
+                  Bridges high-fashion dimensional copper and brunette glossing with razor-clean
+                  barber geometry. Obsessed with healthy cuticle shine and effortless grow-out
+                  lines.
+                </p>
+                <div class="stylist-footer">
+                  <span class="text-meta">Copper Gloss · Balayage · Skin Tapers</span>
+                  <button
+                    type="button"
+                    class="btn btn-ghost-sage"
+                    data-book-stylist="Mateo Vance — Color & Barbering Director"
+                  >
+                    Request Mateo
+                  </button>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <!-- Senior Specialist Bench -->
+          <div class="stylists-bench reveal">
+            <article class="bench-card">
+              <div>
+                <div class="bench-head">
+                  <h4>Nadia Okafor</h4>
+                  <span class="stylist-role">Senior Texture Specialist</span>
+                </div>
+                <p class="text-secondary" style="margin-top: 0.5rem">
+                  Curl-by-curl dry sculptor specializing in 3A–4C shapes, silk presses, and
+                  honey-bronze dimension that respects natural curl integrity.
+                </p>
+              </div>
+              <div class="stylist-footer">
+                <span class="text-meta tabular-nums">9 yrs craft · Tue–Sat</span>
+                <button
+                  type="button"
+                  class="btn btn-ghost-sage"
+                  data-book-stylist="Nadia Okafor — Senior Texture Specialist"
+                >
+                  Request Nadia
+                </button>
+              </div>
+            </article>
+
+            <article class="bench-card">
+              <div>
+                <div class="bench-head">
+                  <h4>Julian Reyes</h4>
+                  <span class="stylist-role">Master Barber &amp; Stylist</span>
+                </div>
+                <p class="text-secondary" style="margin-top: 0.5rem">
+                  Precision fades, medium-length scissor sweeps, beard architecture, and subtle
+                  express gray-blending tailored to bone structure.
+                </p>
+              </div>
+              <div class="stylist-footer">
+                <span class="text-meta tabular-nums">8 yrs craft · Wed–Sun</span>
+                <button
+                  type="button"
+                  class="btn btn-ghost-sage"
+                  data-book-stylist="Julian Reyes — Master Barber & Stylist"
+                >
+                  Request Julian
+                </button>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ====================================================================
+           5. TRANSFORMATION GALLERY — INTERACTIVE BEFORE/AFTER & LOOKBOOK
+           ==================================================================== -->
+      <section id="gallery" class="section surface-bone">
+        <div class="container">
+          <div class="section-header reveal">
+            <div>
+              <span class="eyebrow">03 · Transformation Gallery</span>
+              <h2>Real light, real texture, zero filter tricks.</h2>
+            </div>
+            <p class="text-secondary">
+              Drag the slider—or use your keyboard arrow keys—to compare an overgrown faded base
+              against our signature copper-chestnut gloss and dry shag cut.
+            </p>
+          </div>
+
+          <div class="gallery-grid">
+            <!-- Before-and-After Interactive Slider -->
+            <div class="ba-module reveal">
+              <div class="ba-container" id="baContainer">
+                <img
+                  class="ba-image"
+                  src="/src/assets/images/transform_before_1797412722276.jpg"
+                  alt="Before salon transformation: flat, overgrown, sun-faded light brown hair with dry uneven ends"
+                  width="1200"
+                  height="900"
+                  referrerpolicy="no-referrer"
+                />
+
+                <div class="ba-after-layer">
+                  <img
+                    class="ba-image"
+                    src="/src/assets/images/transform_after_1797412724757.jpg"
+                    alt="After salon transformation: luminous copper-chestnut dimensional gloss with layered shag bob shape and mirror shine"
+                    width="1200"
+                    height="900"
+                    referrerpolicy="no-referrer"
+                  />
+                </div>
+
+                <span class="ba-tag ba-tag--before">Before</span>
+                <span class="ba-tag ba-tag--after">After</span>
+
+                <input
+                  type="range"
+                  id="baRange"
+                  class="ba-range"
+                  min="0"
+                  max="100"
+                  value="52"
+                  aria-label="Compare before and after hair transformation"
+                />
+
+                <div class="ba-divider" aria-hidden="true">
+                  <div class="ba-handle">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                      <polyline points="8 7 3 12 8 17"></polyline>
+                      <polyline points="16 7 21 12 16 17"></polyline>
+                    </svg>
+                  </div>
+                </div>
+              </div>
+
+              <div class="ba-caption">
+                <div>
+                  <span class="eyebrow" style="margin-bottom: 6px">Case 01 · Color + Shape</span>
+                  <h4>Dimensional Copper-Chestnut Gloss &amp; Soft Shag</h4>
+                  <p class="text-secondary" style="margin-top: 4px">
+                    Removed 3 inches of dry weight, sculpted collarbone layers, and glazed with warm
+                    copper-amber acidic pigment.
+                  </p>
+                </div>
+                <div class="text-meta tabular-nums">
+                  <div>Duration: 2h 15m</div>
+                  <div>Stylists: Sora &amp; Mateo</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Asymmetric Editorial Crop + Pigment Studies -->
+            <div class="lookbook-column reveal">
+              <figure class="editorial-hover-card" style="margin: 0">
+                <img
+                  src="/src/assets/images/gallery_editorial_cut_1797412724830.jpg"
+                  alt="Editorial profile of a sculpted short taper fade with crisp hairline geometry and warm honey-marigold accent tips against blush clay plaster"
+                  width="900"
+                  height="1200"
+                  referrerpolicy="no-referrer"
+                />
+                <figcaption class="editorial-hover-scrim">
+                  <div class="editorial-hover-details">
+                    <span class="badge-new" style="margin-bottom: 10px">
+                      <span class="sparkle" aria-hidden="true">✦</span>
+                      Editorial Feature
+                    </span>
+                    <h4>Architectural Taper &amp; Honey Glaze</h4>
+                    <p>
+                      Precision linework and hand-painted honey-gold crown tips by Nadia Okafor &amp;
+                      Julian Reyes.
+                    </p>
+                  </div>
+                </figcaption>
+              </figure>
+
+              <div class="formula-strip">
+                <article class="formula-tile">
+                  <div class="swatch-row" aria-label="Color palette swatches">
+                    <span class="swatch" style="background-color: #7D3B24"></span>
+                    <span class="swatch" style="background-color: #B45A36"></span>
+                    <span class="swatch" style="background-color: #DF9A4E"></span>
+                  </div>
+                  <h5>Burnt Sienna Melt</h5>
+                  <p class="text-meta" style="margin-top: 4px">
+                    Level 6 warm copper base · 8-week gloss refresh
+                  </p>
+                </article>
+
+                <article class="formula-tile">
+                  <div class="swatch-row" aria-label="Color palette swatches">
+                    <span class="swatch" style="background-color: #2A1E1F"></span>
+                    <span class="swatch" style="background-color: #543D37"></span>
+                    <span class="swatch" style="background-color: #C79458"></span>
+                  </div>
+                  <h5>Espresso &amp; Marigold</h5>
+                  <p class="text-meta" style="margin-top: 4px">
+                    Deep cocoa gloss · hand-placed warm crown ribbons
+                  </p>
+                </article>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ====================================================================
+           6. PRODUCTS — SMALL-BATCH STUDIO APOTHECARY
+           ==================================================================== -->
+      <section id="products" class="section surface-clay">
+        <div class="container">
+          <div class="section-header reveal">
+            <div>
+              <span class="eyebrow">04 · Studio Shelf</span>
+              <h2>Small-batch care formulated for second-day hair.</h2>
+            </div>
+            <p class="text-secondary">
+              Every bottle we use at the wash house is available at our front counter. Reserve any
+              item below to attach it to your next chair appointment.
+            </p>
+          </div>
+
+          <div class="products-grid">
+            <!-- Product 1 -->
+            <article class="product-card reveal">
+              <div class="product-visual">
+                <span class="badge-new product-badge-pos">
+                  <span class="sparkle" aria-hidden="true">✦</span>
+                  New
+                </span>
+                <!-- Editorial Studio Bottle SVG -->
+                <svg viewBox="0 0 180 180" role="img" aria-label="Terracotta Silk Gloss Oil amber glass dropper bottle illustration">
+                  <ellipse cx="90" cy="156" rx="38" ry="8" fill="rgba(59,42,46,0.12)" />
+                  <rect x="78" y="22" width="24" height="16" rx="4" fill="#241B1E" />
+                  <rect x="74" y="38" width="32" height="10" rx="2" fill="#3B2A2E" />
+                  <path d="M76 48 L104 48 L112 64 L112 148 C112 153 108 156 103 156 L77 156 C72 156 68 153 68 148 L68 64 Z" fill="#C2553A" />
+                  <path d="M74 66 L74 146" stroke="rgba(245,239,230,0.3)" stroke-width="3" stroke-linecap="round" />
+                  <rect x="73" y="84" width="34" height="52" rx="2" fill="#F5EFE6" />
+                  <line x1="79" y1="98" x2="101" y2="98" stroke="#3B2A2E" stroke-width="2" />
+                  <line x1="82" y1="106" x2="98" y2="106" stroke="#C2553A" stroke-width="1.5" />
+                  <line x1="79" y1="124" x2="101" y2="124" stroke="#5C474C" stroke-width="1.2" />
+                </svg>
+              </div>
+              <div class="product-body">
+                <span class="product-category">Finishing Oil · 50 ml</span>
+                <h4>Terracotta Silk Gloss Oil</h4>
+                <p class="product-desc">
+                  Cold-pressed camellia and sea buckthorn oil for weightless mirror sheen and 450°F
+                  heat protection.
+                </p>
+                <div class="product-footer">
+                  <span class="product-price tabular-nums">$42</span>
+                  <button
+                    type="button"
+                    class="btn btn-ghost-sage product-reserve-btn"
+                    data-product-name="Terracotta Silk Gloss Oil ($42)"
+                    aria-pressed="false"
+                  >
+                    Reserve
+                  </button>
+                </div>
+              </div>
+            </article>
+
+            <!-- Product 2 -->
+            <article class="product-card reveal">
+              <div class="product-visual">
+                <svg viewBox="0 0 180 180" role="img" aria-label="Clay and Cedar Matte Paste ceramic jar illustration">
+                  <ellipse cx="90" cy="154" rx="48" ry="8" fill="rgba(59,42,46,0.12)" />
+                  <rect x="52" y="72" width="76" height="16" rx="4" fill="#241B1E" />
+                  <rect x="54" y="88" width="72" height="64" rx="6" fill="#EBD5C7" stroke="#3B2A2E" stroke-width="1.5" />
+                  <rect x="64" y="102" width="52" height="36" rx="2" fill="#F5EFE6" />
+                  <line x1="72" y1="114" x2="108" y2="114" stroke="#3B2A2E" stroke-width="2" />
+                  <line x1="78" y1="122" x2="102" y2="122" stroke="#5E7A6B" stroke-width="1.5" />
+                  <line x1="74" y1="130" x2="106" y2="130" stroke="#5C474C" stroke-width="1.2" />
+                </svg>
+              </div>
+              <div class="product-body">
+                <span class="product-category">Texturizing Paste · 75 g</span>
+                <h4>Clay &amp; Cedar Matte Paste</h4>
+                <p class="product-desc">
+                  Kaolin clay and Atlas cedarwood hold for crops, fades, and tousled bobs without
+                  stiffness or grease.
+                </p>
+                <div class="product-footer">
+                  <span class="product-price tabular-nums">$34</span>
+                  <button
+                    type="button"
+                    class="btn btn-ghost-sage product-reserve-btn"
+                    data-product-name="Clay & Cedar Matte Paste ($34)"
+                    aria-pressed="false"
+                  >
+                    Reserve
+                  </button>
+                </div>
+              </div>
+            </article>
+
+            <!-- Product 3 -->
+            <article class="product-card reveal">
+              <div class="product-visual">
+                <svg viewBox="0 0 180 180" role="img" aria-label="Sage Scalp Reset Mist atomizer bottle illustration">
+                  <ellipse cx="90" cy="156" rx="34" ry="8" fill="rgba(59,42,46,0.12)" />
+                  <rect x="83" y="24" width="14" height="14" rx="2" fill="#241B1E" />
+                  <rect x="78" y="38" width="24" height="12" rx="2" fill="#3B2A2E" />
+                  <rect x="68" y="50" width="44" height="104" rx="8" fill="#5E7A6B" />
+                  <path d="M75 62 L75 144" stroke="rgba(245,239,230,0.28)" stroke-width="3" stroke-linecap="round" />
+                  <rect x="73" y="76" width="34" height="56" rx="2" fill="#F5EFE6" />
+                  <line x1="79" y1="90" x2="101" y2="90" stroke="#3B2A2E" stroke-width="2" />
+                  <line x1="82" y1="99" x2="98" y2="99" stroke="#E9A23B" stroke-width="2" />
+                  <line x1="79" y1="118" x2="101" y2="118" stroke="#5C474C" stroke-width="1.2" />
+                </svg>
+              </div>
+              <div class="product-body">
+                <span class="product-category">Leave-In Tonic · 120 ml</span>
+                <h4>Sage Scalp Reset Mist</h4>
+                <p class="product-desc">
+                  Cooling rosemary hydrosol, niacinamide, and clary sage to refresh roots between
+                  washes and soothe dry scalps.
+                </p>
+                <div class="product-footer">
+                  <span class="product-price tabular-nums">$38</span>
+                  <button
+                    type="button"
+                    class="btn btn-ghost-sage product-reserve-btn"
+                    data-product-name="Sage Scalp Reset Mist ($38)"
+                    aria-pressed="false"
+                  >
+                    Reserve
+                  </button>
+                </div>
+              </div>
+            </article>
+
+            <!-- Product 4 -->
+            <article class="product-card reveal">
+              <div class="product-visual">
+                <svg viewBox="0 0 180 180" role="img" aria-label="Raw Oat Curl Cream pump bottle illustration">
+                  <ellipse cx="90" cy="156" rx="38" ry="8" fill="rgba(59,42,46,0.12)" />
+                  <path d="M84 26 L108 26 L108 32 L92 32 L92 46 L84 46 Z" fill="#241B1E" />
+                  <rect x="76" y="44" width="28" height="10" rx="2" fill="#3B2A2E" />
+                  <rect x="64" y="54" width="52" height="100" rx="10" fill="#3B2A2E" />
+                  <rect x="70" y="78" width="40" height="54" rx="2" fill="#F5EFE6" />
+                  <line x1="77" y1="92" x2="103" y2="92" stroke="#3B2A2E" stroke-width="2" />
+                  <line x1="80" y1="101" x2="100" y2="101" stroke="#C2553A" stroke-width="1.5" />
+                  <line x1="77" y1="118" x2="103" y2="118" stroke="#5C474C" stroke-width="1.2" />
+                </svg>
+              </div>
+              <div class="product-body">
+                <span class="product-category">Curl Cream · 150 ml</span>
+                <h4>Raw Oat Curl Defining Cream</h4>
+                <p class="product-desc">
+                  Colloidal oat milk and murumuru butter define waves and coils with soft touchable
+                  bounce and zero crunch.
+                </p>
+                <div class="product-footer">
+                  <span class="product-price tabular-nums">$36</span>
+                  <button
+                    type="button"
+                    class="btn btn-ghost-sage product-reserve-btn"
+                    data-product-name="Raw Oat Curl Defining Cream ($36)"
+                    aria-pressed="false"
+                  >
+                    Reserve
+                  </button>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ====================================================================
+           7. TESTIMONIALS — MIDNIGHT COCOA FEATURE BAND
+           ==================================================================== -->
+      <section id="testimonials" class="section band-dark">
+        <div class="container">
+          <div class="section-header reveal">
+            <div>
+              <span class="eyebrow eyebrow-dark">
+                <span class="sparkle" aria-hidden="true">✦</span>
+                05 · Guest Notes
+              </span>
+              <h2>Six weeks later, the shape still holds.</h2>
+            </div>
+            <p style="color: var(--color-on-dark-muted); font-size: 0.875rem; line-height: 1.65;">
+              The honest measure of a cut isn't how it looks under salon lights—it's how effortlessly
+              it air-dries on a Tuesday morning two months later.
+            </p>
+          </div>
+
+          <div class="testimonials-grid">
+            <article class="testimonial-card reveal">
+              <div>
+                <div class="stars" aria-label="Rated 5 out of 5 stars">★★★★★</div>
+                <p class="testimonial-quote" style="margin-top: 1rem">
+                  “I walked in with brassy, over-layered hair I couldn't wear down without flat
+                  ironing. Sora cut it dry in twenty minutes, Mateo glazed it in warm chestnut, and
+                  for the first time in years I just let it air-dry.”
+                </p>
+              </div>
+              <div class="testimonial-author">
+                <div class="testimonial-name">Claire Lindholm</div>
+                <div class="testimonial-meta">
+                  Art Director · Copper-Chestnut Gloss &amp; Soft Shag
+                </div>
+              </div>
+            </article>
+
+            <article class="testimonial-card reveal">
+              <div>
+                <div class="stars" aria-label="Rated 5 out of 5 stars">★★★★★</div>
+                <p class="testimonial-quote" style="margin-top: 1rem">
+                  “Most barbers rush fades and most salons don't know how to taper tight curls.
+                  Julian nailed both in 45 minutes—and the gratuity-free menu made checkout refreshingly
+                  straightforward.”
+                </p>
+              </div>
+              <div class="testimonial-author">
+                <div class="testimonial-name">Devon Alverez</div>
+                <div class="testimonial-meta">
+                  Product Designer · Architectural Crop &amp; Beard Architecture
+                </div>
+              </div>
+            </article>
+
+            <article class="testimonial-card reveal">
+              <div>
+                <div class="stars" aria-label="Rated 5 out of 5 stars">★★★★★</div>
+                <p class="testimonial-quote" style="margin-top: 1rem">
+                  “Nadia mapped my 3C curl pattern before touching water. Two months post-cut, my
+                  volume is balanced instead of triangular and my morning routine dropped from forty
+                  minutes to ten.”
+                </p>
+              </div>
+              <div class="testimonial-author">
+                <div class="testimonial-name">Amara Mensah</div>
+                <div class="testimonial-meta">
+                  Architect · Curl-by-Curl Dry Sculpt &amp; Hydration
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ====================================================================
+           8. BOOKING CTA WITH NON-FUNCTIONAL FORM UI
+           ==================================================================== -->
+      <section id="booking" class="section surface-bone">
+        <div class="container booking-grid">
+          <div class="booking-intro reveal">
+            <div>
+              <span class="eyebrow">06 · Reserve a Chair</span>
+              <h2>Book your next cut, gloss, or total reset.</h2>
+            </div>
+            <p class="text-secondary">
+              Tell us what you have in mind and who you'd like to sit with. This request interface
+              previews our scheduling flow—no real payment or booking is processed here.
+            </p>
+
+            <div class="booking-notes">
+              <p class="booking-note-item">
+                <strong>First-Time Color Guests:</strong> Share your color history from the past 18
+                months in the notes field so we allocate generous processing time.
+              </p>
+              <p class="booking-note-item">
+                <strong>Direct Studio Desk:</strong> Prefer to talk through a big chop first? Call
+                us Tuesday–Sunday at <span class="tabular-nums">(212) 555-0194</span>.
+              </p>
+              <p class="booking-note-item">
+                <strong>48-Hour Reschedule Grace:</strong> Life moves fast—move your appointment up
+                to 48 hours ahead with zero fee.
+              </p>
+            </div>
+          </div>
+
+          <div class="booking-form-card reveal">
+            <form id="bookingForm" novalidate>
+              <div class="form-grid">
+                <div class="form-field">
+                  <label class="form-label" for="guestName">Full Name</label>
+                  <input
+                    class="form-input"
+                    id="guestName"
+                    name="guestName"
+                    type="text"
+                    autocomplete="name"
+                    placeholder="Alex Rivera"
+                    required
+                  />
+                  <span class="form-error" id="guestNameError" aria-live="polite"></span>
+                </div>
+
+                <div class="form-field">
+                  <label class="form-label" for="guestEmail">Email Address</label>
+                  <input
+                    class="form-input"
+                    id="guestEmail"
+                    name="guestEmail"
+                    type="email"
+                    autocomplete="email"
+                    placeholder="alex@example.com"
+                    required
+                  />
+                  <span class="form-error" id="guestEmailError" aria-live="polite"></span>
+                </div>
+
+                <div class="form-field">
+                  <label class="form-label" for="guestPhone">Phone Number</label>
+                  <input
+                    class="form-input"
+                    id="guestPhone"
+                    name="guestPhone"
+                    type="tel"
+                    autocomplete="tel"
+                    placeholder="(212) 555-0148"
+                  />
+                  <span class="form-helper">Optional, for same-day chair openings.</span>
+                </div>
+
+                <div class="form-field">
+                  <label class="form-label" for="serviceSelect">Service</label>
+                  <select class="form-select" id="serviceSelect" name="serviceSelect" required>
+                    <option value="">Choose a service…</option>
+                    <option value="Signature Dry & Wet Precision Cut ($95)">
+                      Signature Dry &amp; Wet Precision Cut ($95)
+                    </option>
+                    <option value="Curl-by-Curl Dry Sculpt & Hydration ($115)">
+                      Curl-by-Curl Dry Sculpt &amp; Hydration ($115)
+                    </option>
+                    <option value="Copper & Clay Silk Gloss ($95)">
+                      Copper &amp; Clay Silk Gloss ($95)
+                    </option>
+                    <option value="Editorial Shag, Bob & Long Layer Cut ($110)">
+                      Editorial Shag, Bob &amp; Long Layer Cut ($110)
+                    </option>
+                    <option value="Lived-In Dimensional Balayage ($245)">
+                      Lived-In Dimensional Balayage ($245)
+                    </option>
+                    <option value="Silk Press or Editorial Blowout ($70)">
+                      Silk Press or Editorial Blowout ($70)
+                    </option>
+                    <option value="Architectural Crop & Skin Taper ($68)">
+                      Architectural Crop &amp; Skin Taper ($68)
+                    </option>
+                    <option value="Precision Cut & Beard Architecture ($98)">
+                      Precision Cut &amp; Beard Architecture ($98)
+                    </option>
+                    <option value="Gray Blending & Tone Softener ($55)">
+                      Gray Blending &amp; Tone Softener ($55)
+                    </option>
+                  </select>
+                  <span class="form-error" id="serviceSelectError" aria-live="polite"></span>
+                </div>
+
+                <div class="form-field">
+                  <label class="form-label" for="stylistSelect">Preferred Stylist</label>
+                  <select class="form-select" id="stylistSelect" name="stylistSelect">
+                    <option value="First Available Stylist">First Available Stylist</option>
+                    <option value="Sora Takahashi — Cutting Director">
+                      Sora Takahashi — Cutting Director
+                    </option>
+                    <option value="Mateo Vance — Color & Barbering Director">
+                      Mateo Vance — Color &amp; Barbering Director
+                    </option>
+                    <option value="Nadia Okafor — Senior Texture Specialist">
+                      Nadia Okafor — Senior Texture Specialist
+                    </option>
+                    <option value="Julian Reyes — Master Barber & Stylist">
+                      Julian Reyes — Master Barber &amp; Stylist
+                    </option>
+                  </select>
+                </div>
+
+                <div class="form-field">
+                  <label class="form-label" for="preferredWindow">Preferred Day &amp; Time</label>
+                  <select class="form-select" id="preferredWindow" name="preferredWindow">
+                    <option value="Weekday Morning (10:00 – 13:00)">
+                      Weekday Morning (10:00 – 13:00)
+                    </option>
+                    <option value="Weekday Afternoon (13:00 – 17:00)">
+                      Weekday Afternoon (13:00 – 17:00)
+                    </option>
+                    <option value="Late Evening (17:00 – 20:00)">
+                      Late Evening (17:00 – 20:00)
+                    </option>
+                    <option value="Weekend (Sat–Sun)">Weekend (Sat–Sun)</option>
+                  </select>
+                </div>
+
+                <div class="form-field form-field--full">
+                  <label class="form-label" for="hairNotes">
+                    Hair Notes &amp; Reserved Products
+                  </label>
+                  <textarea
+                    class="form-textarea"
+                    id="hairNotes"
+                    name="hairNotes"
+                    placeholder="Share your hair goals, texture notes, or any retail products you want held at the front desk…"
+                  ></textarea>
+                  <span class="form-helper">
+                    Frontend booking UI preview only—submitting does not transmit data externally.
+                  </span>
+                </div>
+
+                <div class="form-field form-field--full">
+                  <button type="submit" class="btn btn-primary" style="width: 100%">
+                    Request Appointment Preview
+                  </button>
+                </div>
+              </div>
+
+              <div
+                id="formStatus"
+                class="form-status"
+                role="status"
+                aria-live="polite"
+                hidden
+              ></div>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <!-- ====================================================================
+           9. LOCATION AND HOURS
+           ==================================================================== -->
+      <section id="location" class="section surface-clay">
+        <div class="container location-grid">
+          <div class="location-details reveal">
+            <div>
+              <span class="eyebrow">07 · Visit the Loft</span>
+              <h2>Second-floor sunlight on Mercer Street.</h2>
+              <p class="text-secondary" style="margin-top: 0.75rem">
+                418 Mercer Loft, Suite 2B, SoHo, New York, NY 10013. Two minutes from Prince St (R/W)
+                and Spring St (6). Elevator access and oat-milk espresso bar on arrival.
+              </p>
+            </div>
+
+            <div>
+              <h4>Studio Hours</h4>
+              <table class="hours-table" aria-label="Salon opening hours">
+                <tbody>
+                  <tr>
+                    <th scope="row">Monday</th>
+                    <td class="tabular-nums">Closed (Studio Education)</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Tuesday – Thursday</th>
+                    <td class="tabular-nums">10:00 – 20:00</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Friday</th>
+                    <td class="tabular-nums">09:30 – 19:30</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Saturday</th>
+                    <td class="tabular-nums">09:00 – 18:30</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Sunday</th>
+                    <td class="tabular-nums">10:00 – 17:00</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div style="display: flex; flex-wrap: wrap; gap: 1.5rem; font-size: 0.875rem;">
+              <div>
+                <div class="text-meta">Desk Phone</div>
+                <a href="tel:+12125550194" class="tabular-nums" style="font-weight: 600;">
+                  (212) 555-0194
+                </a>
+              </div>
+              <div>
+                <div class="text-meta">Studio Email</div>
+                <a href="mailto:hello@tressandtone.studio" style="font-weight: 600;">
+                  hello@tressandtone.studio
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Architectural Editorial Street Map Graphic -->
+          <div class="map-card reveal">
+            <svg
+              class="map-graphic"
+              viewBox="0 0 560 360"
+              role="img"
+              aria-label="Stylized SoHo street map showing Tress & Tone at 418 Mercer Street between Prince Street and Spring Street"
+              preserveAspectRatio="xMidYMid slice"
+            >
+              <rect width="560" height="360" fill="#F5EFE6" />
+              <!-- City blocks -->
+              <rect x="24" y="24" width="128" height="92" rx="4" fill="#EBD5C7" />
+              <rect x="176" y="24" width="176" height="92" rx="4" fill="#EBD5C7" />
+              <rect x="376" y="24" width="160" height="92" rx="4" fill="#EBD5C7" />
+
+              <rect x="24" y="140" width="128" height="104" rx="4" fill="#EBD5C7" />
+              <rect x="176" y="140" width="176" height="104" rx="4" fill="#E2C7B7" stroke="#C2553A" stroke-width="1.5" />
+              <rect x="376" y="140" width="160" height="104" rx="4" fill="#EBD5C7" />
+
+              <rect x="24" y="268" width="128" height="72" rx="4" fill="#EBD5C7" />
+              <rect x="176" y="268" width="176" height="72" rx="4" fill="#EBD5C7" />
+              <rect x="376" y="268" width="160" height="72" rx="4" fill="#DCE4DE" />
+
+              <!-- Street labels -->
+              <text x="264" y="132" text-anchor="middle" fill="#5C474C" font-size="11" font-weight="600" letter-spacing="1.4" font-family="Inter, sans-serif">PRINCE ST</text>
+              <text x="264" y="260" text-anchor="middle" fill="#5C474C" font-size="11" font-weight="600" letter-spacing="1.4" font-family="Inter, sans-serif">SPRING ST</text>
+              <text x="164" y="196" text-anchor="middle" fill="#3B2A2E" font-size="11" font-weight="700" letter-spacing="1.6" font-family="Inter, sans-serif" transform="rotate(-90 164 196)">MERCER ST</text>
+              <text x="364" y="196" text-anchor="middle" fill="#5C474C" font-size="11" font-weight="600" letter-spacing="1.4" font-family="Inter, sans-serif" transform="rotate(-90 364 196)">BROADWAY</text>
+
+              <!-- Transit markers -->
+              <circle cx="364" cy="128" r="11" fill="#5E7A6B" />
+              <text x="364" y="132" text-anchor="middle" fill="#FFFFFF" font-size="10" font-weight="700" font-family="Inter, sans-serif">R</text>
+              <circle cx="486" cy="256" r="11" fill="#5E7A6B" />
+              <text x="486" y="260" text-anchor="middle" fill="#FFFFFF" font-size="10" font-weight="700" font-family="Inter, sans-serif">6</text>
+
+              <!-- Studio Pin -->
+              <circle cx="212" cy="192" r="24" fill="rgba(194,85,58,0.18)" />
+              <circle cx="212" cy="192" r="11" fill="#C2553A" stroke="#F5EFE6" stroke-width="3" />
+              <rect x="230" y="171" width="112" height="42" rx="4" fill="#241B1E" />
+              <text x="242" y="189" fill="#F5EFE6" font-size="11.5" font-weight="700" font-family="Inter, sans-serif">Tress &amp; Tone</text>
+              <text x="242" y="204" fill="#D5C7BE" font-size="10" font-family="Inter, sans-serif">418 Mercer, 2B</text>
+            </svg>
+
+            <div class="map-footer-bar">
+              <span>418 Mercer Loft, Suite 2B · SoHo, NY</span>
+              <a
+                href="#booking"
+                style="color: var(--color-marigold); font-weight: 600; white-space: nowrap;"
+              >
+                Book Your Visit →
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ======================================================================
+         10. FOOTER — MIDNIGHT COCOA
+         ====================================================================== -->
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div>
+            <div class="footer-brand">Tress &amp; Tone</div>
+            <p style="color: var(--color-on-dark-muted); max-width: 30ch;">
+              Cut. Color. Carry on. Editorial unisex hair and beauty atelier in SoHo, New York.
+            </p>
+          </div>
+
+          <div>
+            <div class="footer-heading">Studio</div>
+            <ul class="footer-list">
+              <li><a href="#services">Services &amp; Pricing</a></li>
+              <li><a href="#stylists">Meet the Stylists</a></li>
+              <li><a href="#gallery">Transformation Gallery</a></li>
+              <li><a href="#products">Studio Apothecary</a></li>
+            </ul>
+          </div>
+
+          <div>
+            <div class="footer-heading">Appointments</div>
+            <ul class="footer-list">
+              <li><a href="#booking">Reserve a Chair</a></li>
+              <li><a href="#testimonials">Guest Reviews</a></li>
+              <li><a href="#location">Location &amp; Hours</a></li>
+              <li><a href="tel:+12125550194" class="tabular-nums">(212) 555-0194</a></li>
+            </ul>
+          </div>
+
+          <div>
+            <div class="footer-heading">Connect</div>
+            <ul class="footer-list">
+              <li><a href="#booking">Gift Cards &amp; Packages</a></li>
+              <li><a href="mailto:hello@tressandtone.studio">hello@tressandtone.studio</a></li>
+              <li><a href="#top">Back to Top ↑</a></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <span>© 2026 Tress &amp; Tone Studio. All rights reserved.</span>
+          <span>Gratuity-free · Cruelty-free · All hair textures welcome</span>
+        </div>
+      </div>
+    </footer>
+
+    <!-- ======================================================================
+         MINIMAL VANILLA JAVASCRIPT
+         1. Accessible Mobile Menu
+         2. Service Category Filter Tabs & Quick-Select Booking Prefill
+         3. Before-and-After Transformation Slider
+         4. Product Pickup Reservation Sync
+         5. Non-Functional Booking Form Preview Validation
+         6. IntersectionObserver Scroll Reveals (Reduced-Motion Safe)
+         ====================================================================== -->
+    <script>
+      (function () {
+        'use strict';
+
+        /* 1. Framework-Free Mobile Menu */
+        var menuToggle = document.getElementById('menuToggle');
+        var mobileDrawer = document.getElementById('mobileDrawer');
+        var mobileLinks = document.querySelectorAll('.mobile-nav-link');
+
+        function setMenuOpen(isOpen) {
+          if (!menuToggle || !mobileDrawer) return;
+          menuToggle.setAttribute('aria-expanded', String(isOpen));
+          menuToggle.setAttribute(
+            'aria-label',
+            isOpen ? 'Close navigation menu' : 'Open navigation menu'
+          );
+          mobileDrawer.hidden = !isOpen;
+          mobileDrawer.classList.toggle('is-open', isOpen);
+        }
+
+        if (menuToggle && mobileDrawer) {
+          menuToggle.addEventListener('click', function () {
+            var expanded = menuToggle.getAttribute('aria-expanded') === 'true';
+            setMenuOpen(!expanded);
+          });
+
+          mobileLinks.forEach(function (link) {
+            link.addEventListener('click', function () {
+              setMenuOpen(false);
+            });
+          });
+
+          document.addEventListener('keydown', function (event) {
+            if (event.key === 'Escape' && menuToggle.getAttribute('aria-expanded') === 'true') {
+              setMenuOpen(false);
+              menuToggle.focus();
+            }
+          });
+        }
+
+        /* 2. Service Category Filtering */
+        var filterTabs = document.querySelectorAll('.filter-tab');
+        var serviceRows = document.querySelectorAll('.service-row');
+        var serviceCount = document.getElementById('serviceCount');
+
+        filterTabs.forEach(function (tab) {
+          tab.addEventListener('click', function () {
+            var selected = tab.getAttribute('data-filter');
+            filterTabs.forEach(function (t) {
+              t.setAttribute('aria-selected', String(t === tab));
+            });
+
+            var visible = 0;
+            serviceRows.forEach(function (row) {
+              var matches = selected === 'all' || row.getAttribute('data-category') === selected;
+              row.hidden = !matches;
+              if (matches) visible += 1;
+            });
+
+            if (serviceCount) {
+              serviceCount.textContent =
+                'Showing ' + visible + (visible === 1 ? ' studio service' : ' studio services');
+            }
+          });
+        });
+
+        /* Quick-Select Service or Stylist -> Prefill Booking Form */
+        var serviceSelect = document.getElementById('serviceSelect');
+        var stylistSelect = document.getElementById('stylistSelect');
+        var bookingSection = document.getElementById('booking');
+
+        document.querySelectorAll('[data-book-service]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            var serviceName = btn.getAttribute('data-book-service');
+            if (serviceSelect && serviceName) {
+              serviceSelect.value = serviceName;
+            }
+            if (bookingSection) {
+              bookingSection.scrollIntoView({ behavior: 'smooth' });
+              if (serviceSelect) serviceSelect.focus({ preventScroll: true });
+            }
+          });
+        });
+
+        document.querySelectorAll('[data-book-stylist]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            var stylistName = btn.getAttribute('data-book-stylist');
+            if (stylistSelect && stylistName) {
+              stylistSelect.value = stylistName;
+            }
+            if (bookingSection) {
+              bookingSection.scrollIntoView({ behavior: 'smooth' });
+              if (stylistSelect) stylistSelect.focus({ preventScroll: true });
+            }
+          });
+        });
+
+        /* 3. Interactive Before-and-After Transformation Slider */
+        var baContainer = document.getElementById('baContainer');
+        var baRange = document.getElementById('baRange');
+
+        function updateSlider(value) {
+          if (!baContainer) return;
+          var clamped = Math.max(0, Math.min(100, Number(value)));
+          baContainer.style.setProperty('--slider-pos', clamped + '%');
+        }
+
+        if (baRange && baContainer) {
+          updateSlider(baRange.value);
+          baRange.addEventListener('input', function (event) {
+            updateSlider(event.target.value);
+          });
+        }
+
+        /* 4. Product Counter Pickup Reservation Sync */
+        var reservedProducts = [];
+        var hairNotes = document.getElementById('hairNotes');
+
+        function syncReservedNote() {
+          if (!hairNotes) return;
+          var marker = 'Hold for pickup: ';
+          var existingLines = hairNotes.value
+            .split('\n')
+            .filter(function (line) {
+              return line.indexOf(marker) !== 0;
+            })
+            .filter(function (line) {
+              return line.trim().length > 0;
+            });
+
+          if (reservedProducts.length > 0) {
+            existingLines.push(marker + reservedProducts.join(', '));
+          }
+          hairNotes.value = existingLines.join('\n');
+        }
+
+        document.querySelectorAll('.product-reserve-btn').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            var name = btn.getAttribute('data-product-name');
+            if (!name) return;
+            var index = reservedProducts.indexOf(name);
+            if (index === -1) {
+              reservedProducts.push(name);
+              btn.classList.add('is-reserved');
+              btn.setAttribute('aria-pressed', 'true');
+              btn.textContent = 'Reserved ✓';
+            } else {
+              reservedProducts.splice(index, 1);
+              btn.classList.remove('is-reserved');
+              btn.setAttribute('aria-pressed', 'false');
+              btn.textContent = 'Reserve';
+            }
+            syncReservedNote();
+          });
+        });
+
+        /* 5. Non-Functional Booking Form Preview Validation */
+        var bookingForm = document.getElementById('bookingForm');
+        var formStatus = document.getElementById('formStatus');
+
+        if (bookingForm && formStatus) {
+          bookingForm.addEventListener('submit', function (event) {
+            event.preventDefault();
+
+            var nameInput = document.getElementById('guestName');
+            var emailInput = document.getElementById('guestEmail');
+            var nameError = document.getElementById('guestNameError');
+            var emailError = document.getElementById('guestEmailError');
+            var serviceError = document.getElementById('serviceSelectError');
+
+            var valid = true;
+            if (nameError) nameError.textContent = '';
+            if (emailError) emailError.textContent = '';
+            if (serviceError) serviceError.textContent = '';
+
+            if (!nameInput || nameInput.value.trim().length < 2) {
+              if (nameError) nameError.textContent = 'Please enter your name.';
+              valid = false;
+            }
+
+            var emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!emailInput || !emailPattern.test(emailInput.value.trim())) {
+              if (emailError) emailError.textContent = 'Please enter a valid email address.';
+              valid = false;
+            }
+
+            if (!serviceSelect || !serviceSelect.value) {
+              if (serviceError) serviceError.textContent = 'Please select a service.';
+              valid = false;
+            }
+
+            if (!valid) {
+              formStatus.hidden = true;
+              return;
+            }
+
+            var chosenStylist = stylistSelect ? stylistSelect.value : 'First Available Stylist';
+            var chosenWindow = document.getElementById('preferredWindow')
+              ? document.getElementById('preferredWindow').value
+              : '';
+
+            formStatus.textContent =
+              'Request preview saved for ' +
+              nameInput.value.trim() +
+              ': ' +
+              serviceSelect.value +
+              ' with ' +
+              chosenStylist +
+              ' (' +
+              chosenWindow +
+              '). This form is a front-end UI preview—call (212) 555-0194 to lock in a live chair.';
+            formStatus.hidden = false;
+          });
+        }
+
+        /* 6. Scroll-Reveal Animations via IntersectionObserver */
+        var prefersReducedMotion =
+          window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+        if (!prefersReducedMotion && 'IntersectionObserver' in window) {
+          document.documentElement.classList.add('js-reveal-ready');
+          var revealElements = document.querySelectorAll('.reveal');
+
+          var observer = new IntersectionObserver(
+            function (entries, obs) {
+              entries.forEach(function (entry) {
+                if (entry.isIntersecting) {
+                  entry.target.classList.add('is-visible');
+                  obs.unobserve(entry.target);
+                }
+              });
+            },
+            { threshold: 0.1, rootMargin: '0px 0px -36px 0px' }
+          );
+
+          revealElements.forEach(function (el) {
+            observer.observe(el);
+          });
+        }
+      })();
+    </script>
+  </body>
+</html>

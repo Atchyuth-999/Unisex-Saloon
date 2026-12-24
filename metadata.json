@@ -1,0 +1,6 @@
+{
+  "name": "Tress & Tone",
+  "description": "Cut. Color. Carry on. Editorial unisex hair and beauty studio in SoHo offering precision cuts, dimensional color, curl sculpting, and botanical rituals.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
